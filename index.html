@@ -1383,13 +1383,13 @@ html[lang=ko] .t-xl,html[lang=ko] .t-l{word-break:keep-all;letter-spacing:0}
 .tip[data-arrow=right]::before{right:-6px;top:var(--ax,18px)}
 .tip[data-arrow=""]::before{display:none}
 /* ---------- 12/09 c: archive record pins, account screen, three tabs ---------- */
-/* archive records: small squares (stories are round pins); photos appear when you zoom in */
+/* archive records: small round pins (story pins are larger); photos appear when you zoom in */
 .rmk{cursor:pointer}
-.rpin{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:3px;background:#5E7078;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);overflow:hidden;transition:width 240ms var(--soft),height 240ms var(--soft),left 240ms var(--soft),top 240ms var(--soft)}
+.rpin{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:50%;background:#5E7078;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);overflow:hidden;transition:width 240ms var(--soft),height 240ms var(--soft),left 240ms var(--soft),top 240ms var(--soft)}
 .rpin img{display:none;width:100%;height:100%;object-fit:cover}
 .rpin::after{content:"";position:absolute;inset:-14px}
 .rmk.area .rpin{background:#9AA9AF}
-.lm.near .rpin{left:-15px;top:-15px;width:30px;height:30px;border-radius:7px}
+.lm.near .rpin{left:-15px;top:-15px;width:30px;height:30px;border-radius:50%}
 .lm.near .rpin img{display:block}
 .scr.era-on .rmk{display:none}
 .arc-note{font:400 15px/22px var(--ui);color:rgba(255,255,255,.86);margin:8px 0 10px}

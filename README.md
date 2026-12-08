@@ -24,7 +24,7 @@ The images in `archive/img/` are copies of the archive's own preview images (KOG
 ## What's inside
 
 - Map of Sinchon you can drag and zoom, with 21 history pins (13 stories + 8 added from the archive) and walking routes. It opens on you, with the nearest story you haven't kept at the bottom.
-- All 93 archive records on the map as small square pins (round pins are stories). Zoom in to see their photos; tap one to see it full size with its date, place, description and source link. Records that cover the whole area sit in the middle of Sinchon; positions of the others are approximate unless the record names an address.
+- All 93 archive records on the map as small round pins (story pins are larger and labelled). Zoom in to see their photos; tap one to see it full size with its date, place, description and source link. Records that cover the whole area sit in the middle of Sinchon; positions of the others are approximate unless the record names an address.
 - Search by place name (English or Korean), year, topic or words in the story
 - A story for every place: a 1-minute summary and a longer detailed version (2–5 min), with archive photos inside the story. The Yun Dong-ju stone has the full 5-minute version.
 - Archive button: all 93 Seoul Historical Archive records about Sinchon, filtered by photos, maps and decade, each opening full size with its source link. Place cards show the archive photos for that spot. Images are saved in `archive/img/`.
