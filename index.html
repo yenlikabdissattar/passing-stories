@@ -842,7 +842,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .maptop .seg{width:252px}
 .mock{pointer-events:none}
 /* nearby list: peeks above the tab bar, drag or tap the header to open (like Naver's place list) */
-.nb{position:absolute;left:0;right:0;bottom:0;height:640px;z-index:14;border-radius:30px 30px 0 0;transform:translateY(352px);transition:transform 480ms var(--soft);display:flex;flex-direction:column;padding-top:10px;box-shadow:0 -10px 30px rgba(0,0,0,.08)}
+.nb{position:absolute;left:0;right:0;bottom:0;height:640px;z-index:14;border-radius:30px 30px 0 0;transform:translateY(310px);transition:transform 480ms var(--soft);display:flex;flex-direction:column;padding-top:10px;box-shadow:0 -10px 30px rgba(0,0,0,.08)}
 .nb.open{transform:translateY(0)}
 .nb .grab{margin-bottom:12px}
 /* testers could pull the list up but not back down: on phones the browser claimed the drag as a scroll */
@@ -1342,6 +1342,36 @@ html[lang=ko] .t-xl,html[lang=ko] .t-l{word-break:keep-all;letter-spacing:0}
 .era-view.fading{background:transparent;pointer-events:none}
 .era-view.fading .era-map{background:transparent}
 .era-view.fading .era-card{pointer-events:auto}
+/* 12/09 b: every place has a story, so every pin looks the same; red = kept, blue = nearest or open */
+.pmk .pin,.pmk .pin.hot,.pmk.minor .pin{width:20px;height:20px;left:-10px;top:-10px;margin:0;border-width:3px;background:#3A3A3C}
+.pmk.minor .plab,.pmk.cl .plab{display:flex}
+.pmk .pin.kept,.pmk.minor .pin.kept{background:var(--ink-red)}
+.pmk.next .pin{background:var(--accent)}
+.pmk.sel .pin{width:28px;height:28px;left:-14px;top:-14px;background:var(--ink);box-shadow:0 0 0 5px rgba(17,17,18,.15),0 2px 8px rgba(0,0,0,.3)}
+.pmk.sel .pin.kept{background:var(--ink-red)}
+.pmk.next .pin{box-shadow:0 0 0 6px rgba(27,59,245,.2),0 2px 8px rgba(0,0,0,.25)}
+/* closed nearby sheet: three places, each opens its story */
+.nb-next{padding:0 12px;display:flex;flex-direction:column}
+.nx{gap:12px;padding:7px 8px;border-radius:16px;background:none;box-shadow:none}
+.nx+.nx{border-top:1px solid rgba(17,17,18,.07);border-radius:0 0 16px 16px}
+.nx-th{width:44px;height:44px;border-radius:12px}
+.nx-t b{display:flex;align-items:center;gap:7px;margin:0;font-size:16px;line-height:21px}
+.nx-t small{font-size:13px;line-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx-dot{flex:none;width:10px;height:10px;border-radius:5px;background:var(--accent);box-shadow:0 0 0 3px rgba(27,59,245,.2)}
+.nx-chev{flex:none;width:18px;height:18px;color:var(--ink2)}
+.lm-loc{top:450px}.lm-credit{bottom:340px}
+/* map card: the short story is in the card; actions stay at the bottom while you read */
+.acard{max-height:560px}
+.acard-ph img,.acard-ph .bg{height:150px}
+.acard-story{margin-top:14px}
+.acard-story p{font:400 16px/24px var(--ui);margin:0 0 12px;color:var(--ink)}
+.acard-story .acard-t{color:var(--ink2)}
+.acard-story .term{color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.acard-story .en-note{font:500 13px/18px var(--ui);color:var(--ink2);padding:10px 12px;border-radius:12px;background:rgba(17,17,18,.05)}
+.acard{padding-bottom:0}
+.acard .acard-act{position:sticky;bottom:0;z-index:3;margin:14px -22px 0;padding:12px 22px 34px;background:#F7F7F7;box-shadow:0 -10px 14px -4px rgba(247,247,247,.95)}
+.acard .acard-act .btn{font-size:16px}
+.acard .acard-act .circ.kept{background:var(--ink-red);color:#fff}
 /* one-time tips */
 .tip{position:absolute;z-index:60;max-width:272px;padding:14px 16px 12px;border-radius:18px;background:rgba(22,24,26,.92);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25);visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity 360ms var(--soft),transform 360ms var(--soft),visibility 0s 360ms}
 .tip.show{visibility:visible;opacity:1;transform:none;transition:opacity 360ms var(--soft),transform 360ms var(--soft)}
@@ -1456,7 +1486,7 @@ html[lang=ko] .t-xl,html[lang=ko] .t-l{word-break:keep-all;letter-spacing:0}
   <button class="skip glass-d tap" data-go="permission" data-i18n="skip">Skip</button>
   <div class="coach glass-d" id="coach">
     <div class="track" id="coachTrack">
-      <div class="cpage"><div class="t-cap" data-i18n="cT1">The map</div><p class="t-b" data-i18n="cB1">Each pin is a place with a story. Tap a pin, or the nearest story at the bottom, to open it.</p></div>
+      <div class="cpage"><div class="t-cap" data-i18n="cT1">The map</div><p class="t-b" data-i18n="cB1">Each pin is a place with a story. Tap a pin, or a place in the list at the bottom, and its story opens.</p></div>
       <div class="cpage"><div class="t-cap" data-i18n="cT2">Reading</div><p class="t-b" data-i18n="cB2">Read the 1-minute summary or the detailed version. The headphones read it aloud while you look around.</p></div>
       <div class="cpage"><div class="t-cap" data-i18n="cT3">Atlas</div><p class="t-b" data-i18n="cB3">Keep a story and its stamp lands in your Atlas. The older the history, the more worn the stamp.</p></div>
     </div>
@@ -2105,8 +2135,8 @@ document.querySelectorAll('[data-nb]').forEach(nb => {
   const startDrag = e => { if (e.target.closest('button')) return; down = true; dy = 0; y0 = e.clientY; t0 = performance.now(); nb.style.transition = 'none'; };
   head.addEventListener('pointerdown', startDrag); grab.addEventListener('pointerdown', startDrag);
   window.addEventListener('pointermove', e => {
-    if (!down) return; dy = e.clientY - y0; const base = nb.classList.contains('open') ? 0 : 352;
-    nb.style.transform = 'translateY(' + Math.max(-20, Math.min(372, base + dy)) + 'px)';
+    if (!down) return; dy = e.clientY - y0; const base = nb.classList.contains('open') ? 0 : 310;
+    nb.style.transform = 'translateY(' + Math.max(-20, Math.min(330, base + dy)) + 'px)';
   });
   const endDrag = () => {
     if (!down) return; down = false; nb.style.transition = ''; nb.style.transform = '';
@@ -2341,6 +2371,10 @@ const LM = (function(){
     quad: { cls: 'im-underwood', t: 'The quad: Underwood Hall, with Stimson and Appenzeller on either side', d: 'Today', kh: 1 }
   };
   const ARCH = 'https://museum.seoul.go.kr/archive/search/NR_search.do?query=';
+  // the Yun Dong-ju summary lives in the page itself; copy it before the story screen starts swapping stories in
+  const SUM0 = [...document.querySelectorAll('#art-summary > p[data-say]')].map(e => e.innerHTML);
+  const summary = p => STORIES[p.n] ? STORIES[p.n].s.map(t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;')) : SUM0;
+  const longMin = p => STORIES[p.n] ? Math.max(2, Math.ceil(STORIES[p.n].d.flatMap(x => x.p).join(' ').split(/\s+/).length / 130)) : 5;
   const ME = [37.56592, 126.93866]; // [lat, lng]: in front of Underwood Hall
   const B_DET = [[37.551304, 126.925696], [37.570695, 126.952304]];
   const B_TER = [[37.548072, 126.925696], [37.573926, 126.952304]];
@@ -2455,29 +2489,36 @@ const LM = (function(){
   }  function openCard(i){
     const p = PLACES[i]; if (!host) return;
     if (!card) { card = document.createElement('div'); card.className = 'acard glass-w'; }
+    const same = cardFor === i && card.classList.contains('show') && card.parentNode === host, sTop = same ? card.scrollTop : 0;
     cardFor = i;
+    if (!same && typeof KEPT !== 'undefined') KEPT.read(i, 'summary');
+    const kept = typeof KEPT !== 'undefined' && KEPT.has(i);
     const num = String(i + 1).padStart(2, '0'), ph = (p.ph || []).concat(p.xk || []), ar = arcFor(p.n).concat((p.xph || []).map(id => ARCHIVE.find(a => a.id === id)).filter(Boolean)), nph = ph.length + ar.length;
     card.innerHTML = '<div class="grab"></div><button class="circ acard-x tap" aria-label="Close"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>' +
       '<span class="t-cap" style="color:var(--ink2)">No. ' + num + ' · ' + fmtD(p.d) + ' · ' + T('mw', p.w) + '</span>' +
       '<h2 class="t-l">' + nm(p) + '</h2><div class="ko">' + (LANG === 'ko' ? p.n : (p.kn || p.ko.join(''))) + '</div>' +
       (nph ? '<div class="acard-ph">' + ph.map(photoHTML).join('') + ar.map(arcFig).join('') + '</div>' + '' : '') +
-      '<p class="acard-t">' + (txT(p) || '') + '</p>' +
+      '<div class="acard-story">' + (LANG === 'ko' ? '<p class="acard-t">' + (p.tk || '') + '</p><p class="en-note">' + T('storyEnOnly') + '</p>' : '') +
+      summary(p).map(t => '<p>' + t + '</p>').join('') + '</div>' +
       (p.approx ? '<p class="acard-flag">' + T('approx') + '</p>' : '') +
-      '<div class="prow">' + '<button class="btn acc tap" data-ac="read">' + T('read') + '</button>' +
-      '<button class="circ tap" data-ac="walk2" aria-label="Show the walk"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></button></div>';
+      '<div class="prow acard-act">' + '<button class="btn acc tap" data-ac="read">' + T('readLonger', longMin(p)) + '</button>' +
+      '<button class="circ tap' + (kept ? ' kept' : '') + '" data-ac="keep" aria-label="' + (kept ? T('keptT') : T('keepBtn')) + '" title="' + (kept ? T('keptT') : T('keepBtn')) + '"><svg class="i" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.6L7 20z"' + (kept ? ' fill="currentColor"' : '') + '/></svg></button>' +
+      '<button class="circ tap" data-ac="walk2" aria-label="' + T('showWay') + '"><svg class="i" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></button></div>';
     card.querySelector('.acard-x').onclick = e => { e.stopPropagation(); closeCard(); };
     if (nph > 1) stripNav(card.querySelector('.acard-ph'), nph);
     card.querySelectorAll('figure[data-arc] img').forEach(im => im.onclick = e => { e.stopPropagation(); if (typeof ARC !== 'undefined') ARC.view(im.parentNode.dataset.arc); });
     card.querySelectorAll('[data-ac]').forEach(b => b.onclick = e => {
       e.stopPropagation(); const a = b.dataset.ac;
-      if (a === 'read') { closeCard(); STORY.load(i); go('place', 'sheet'); }
+      if (a === 'read') { closeCard(); STORY.load(i); setVersion('detailed', true); go('story'); }
+      if (a === 'keep') { if (!KEPT.has(i)) { KEPT.add(i); say(T('keptSay', nm(p))); } else say(T('alreadyKept')); }
       if (a === 'walk' || a === 'walk2') { closeCard(); showRoute(i, true); say(T('walkSay', nm(p), fmtD(p.d), p.w)); }
     });
     host.appendChild(card);
     host.querySelectorAll('.nb.open').forEach(n => n.classList.remove('open'));
-    card.classList.remove('show'); void card.offsetWidth; card.classList.add('show');
+    if (same) { card.scrollTop = sTop; return; }
+    card.scrollTop = 0; card.classList.remove('show'); void card.offsetWidth; card.classList.add('show');
     markerEls.forEach((m, k) => { const e = m.getElement(); if (e) e.classList.toggle('sel', k === i); }); requestAnimationFrame(declutter);
-    const pt = map.project([p.ll[1], p.ll[0]], Math.max(map.getZoom(), 17)).add([0, 190]);
+    const pt = map.project([p.ll[1], p.ll[0]], Math.max(map.getZoom(), 17)).add([0, 235]);
     map.flyTo(map.unproject(pt, Math.max(map.getZoom(), 17)), Math.max(map.getZoom(), 17), { duration: reduced() ? 0 : .8 });
   }
   function closeCard(){ if (card) card.classList.remove('show'); cardFor = -1; markerEls.forEach(m => { const e = m.getElement(); if (e) e.classList.remove('sel'); }); requestAnimationFrame(declutter); }
@@ -3082,7 +3123,7 @@ const WAY = (function(){
 /* ---------- 12/09 review: search, nearest story, one-time tips, keep progress, stamp outlines, every label in Korean ---------- */
 Object.assign(I18N.en, {
   soon: 'Soon', start: 'Start', orSwipe: 'or swipe', next: 'Next', skip: 'Skip',
-  cT1: 'The map', cB1: 'Each pin is a place with a story. Tap a pin, or the nearest story at the bottom, to open it.',
+  cT1: 'The map', cB1: 'Each pin is a place with a story. Tap a pin, or a place in the list at the bottom, and its story opens.',
   cT2: 'Reading', cB2: 'Read the 1-minute summary or the detailed version. The headphones read it aloud while you look around.',
   cT3: 'Atlas', cB3: 'Keep a story and its stamp lands in your Atlas. The older the history, the more worn the stamp.',
   permT: 'Allow location?', permB: 'Used only to show stories near you.', allow: 'Allow', notNow: 'Not now',
@@ -3098,13 +3139,14 @@ Object.assign(I18N.en, {
   savedPhoto: 'Saved with your photo', savedAtlas: 'Saved to your Atlas', photoAdded: 'Photo added', photoSay: 'Photo added. It will be saved with the story.', photoGone: 'Photo removed.',
   fadeLbl: 'Fade to today\'s map', fadeHint: 'Slide to fade into today\'s map. Old maps aren\'t to scale, so the match is rough.',
   sumSeg: 'Summary · 1 min', detSeg: n => 'Detailed · ' + n + ' min', lookHere: 'Look here', nextNear: 'Next nearby', nearestStory: 'Nearest story', readNow: 'Read',
-  tip_years: 'New: tap a year to see Sinchon on an old map.', tip_list: 'Drag the list up to see all 21 stories, closest first.',
+  tip_years: 'New: tap a year to see Sinchon on an old map.', tip_list: 'Tap a place to read its story. Drag the list up to see all 21, closest first.',
   tip_rail: 'This rail shows the year you\'re reading about. Tap a dot to jump there.', gotIt: 'Got it',
+  readLonger: n => 'Longer story · ' + n + ' min', alreadyKept: 'Already in your Atlas.',
   sTopics: 'Topics', sNearest: 'Nearest', sRecent: 'Recently read', sNone: q => 'Nothing matches "' + q + '". Try a year or a topic:'
 });
 Object.assign(I18N.ko, {
   soon: '준비 중', start: '시작하기', orSwipe: '또는 옆으로 밀기', next: '다음', skip: '건너뛰기',
-  cT1: '지도', cB1: '핀마다 이야기가 있는 장소예요. 핀이나 아래의 가장 가까운 이야기를 눌러 열어 보세요.',
+  cT1: '지도', cB1: '핀마다 이야기가 있는 장소예요. 핀이나 아래 목록의 장소를 누르면 이야기가 바로 열려요.',
   cT2: '읽기', cB2: '1분 요약이나 자세한 버전으로 읽어요. 헤드폰을 누르면 주변을 둘러보는 동안 소리 내어 읽어 줘요.',
   cT3: '아틀라스', cB3: '이야기를 보관하면 도장이 아틀라스에 찍혀요. 오래된 역사일수록 도장이 더 닳아 있어요.',
   permT: '위치를 허용할까요?', permB: '주변 이야기를 보여 줄 때만 사용해요.', allow: '허용', notNow: '나중에',
@@ -3120,8 +3162,9 @@ Object.assign(I18N.ko, {
   savedPhoto: '사진과 함께 저장했어요', savedAtlas: '아틀라스에 저장했어요', photoAdded: '사진 추가됨', photoSay: '사진을 추가했어요. 이야기와 함께 저장돼요.', photoGone: '사진을 뺐어요.',
   fadeLbl: '오늘 지도로 바꾸기', fadeHint: '밀어서 오늘 지도와 겹쳐 보세요. 옛 지도는 축척이 정확하지 않아 대략 맞춘 것이에요.',
   sumSeg: '요약 · 1분', detSeg: n => '자세히 · ' + n + '분', lookHere: '여기를 보세요', nextNear: '다음 가까운 곳', nearestStory: '가장 가까운 이야기', readNow: '읽기',
-  tip_years: '새 기능: 연도를 누르면 옛 지도 속 신촌을 볼 수 있어요.', tip_list: '목록을 위로 끌면 21개 이야기를 가까운 순으로 모두 볼 수 있어요.',
+  tip_years: '새 기능: 연도를 누르면 옛 지도 속 신촌을 볼 수 있어요.', tip_list: '장소를 누르면 이야기가 바로 열려요. 목록을 위로 끌면 21곳을 가까운 순으로 모두 볼 수 있어요.',
   tip_rail: '오른쪽 막대는 지금 읽는 부분의 연도를 보여 줘요. 점을 누르면 그 부분으로 가요.', gotIt: '알겠어요',
+  readLonger: n => '자세한 이야기 · ' + n + '분', alreadyKept: '이미 아틀라스에 있어요.',
   sTopics: '주제', sNearest: '가까운 곳', sRecent: '최근 읽은 이야기', sNone: q => '"' + q + '"에 맞는 곳이 없어요. 연도나 주제로 찾아보세요:'
 });
 const EXTRA = (function(){
@@ -3151,20 +3194,15 @@ const EXTRA = (function(){
   /* nearest story: a card at the bottom of the map, and its pin turns blue */
   function nextIdx(){ return all().filter(i => !KEPT.has(i)).sort(byDist)[0]; }
   function renderNext(){
-    const i = nextIdx();
+    const near = all().filter(i => !KEPT.has(i)).sort(byDist).slice(0, 3), i = near[0];
+    const chev = '<svg class="i nx-chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>';
     document.querySelectorAll('[data-nb] .nb-next').forEach(box => {
-      if (i == null) { box.innerHTML = ''; return; }
-      const p = PLACES[i];
-      box.innerHTML = '<div class="nx tap" data-pin="' + i + '"><div class="nx-th">' + THUMB(i) + '</div><div class="nx-t"><span class="t-cap">' + esc(T('nearestStory')) + '</span><b>' + esc(nm(p)) + '</b><small>' + esc(fmtD(p.d || 0) + ' · ' + T('mw', p.w || 1)) + '</small></div>' +
-        '<button class="btn acc tap nx-go" data-readnow="' + i + '">' + esc(T('readNow')) + '</button></div>';
+      box.innerHTML = near.map((j, k) => { const p = PLACES[j];
+        return '<div class="nx tap" data-pin="' + j + '"><div class="nx-th">' + THUMB(j) + '</div><div class="nx-t"><b>' + (k ? '' : '<i class="nx-dot" title="' + esc(T('nearestStory')) + '"></i>') + esc(nm(p)) + '</b><small>' + esc(fmtD(p.d || 0) + ' · ' + T('mw', p.w || 1) + ' · ' + catT(p.cat)) + '</small></div>' + chev + '</div>'; }).join('');
     });
-    if (i != null && LM.markNext) LM.markNext(i);
+    if (LM.markNext) LM.markNext(i == null ? -1 : i);
   }
-  document.querySelectorAll('[data-nb] .nb-next').forEach(box => box.addEventListener('click', e => {
-    if (box.closest('.mock')) { e.stopPropagation(); return; }
-    const b = e.target.closest('[data-readnow]'); if (!b) return;
-    e.stopPropagation(); STORY.load(+b.dataset.readnow); go('story');
-  }));
+  document.querySelectorAll('.mock [data-nb] .nb-next').forEach(box => box.addEventListener('click', e => e.stopPropagation()));
   function refreshLists(){ document.querySelectorAll('[data-nb]').forEach(nb => { const on = nb.querySelector('[data-cat].on'), list = nb.querySelector('.nb-list'); if (list) list.innerHTML = rowsHTML(on ? on.dataset.cat : 'All'); }); }
 
   /* search: nearest and recently read before you type; matches names in both languages, topics, years and story text */
@@ -3227,10 +3265,11 @@ const EXTRA = (function(){
   function onShow(s){
     hideTip(); clearTimeout(tipT); clearInterval(railWatch);
     if (s.id === 'map') {
+      requestAnimationFrame(renderNext);
       tipT = setTimeout(() => {
         if (s.querySelector('.acard.show')) return;
         if (!tips.years) showTip('years', s, { left: 64, top: 114, arrow: 'up', ax: 60 });
-        else if (!tips.list && !s.querySelector('.nb.open, .acard.show') && !s.classList.contains('era-on')) showTip('list', s, { left: 16, bottom: 300, arrow: 'down', ax: 170 });
+        else if (!tips.list && !s.querySelector('.nb.open, .acard.show') && !s.classList.contains('era-on')) showTip('list', s, { left: 16, bottom: 342, arrow: 'down', ax: 170 });
       }, 1400);
     }
     if (s.id === 'search') { renderSearch(); setTimeout(() => { if (cur === s && sq && matchMedia('(pointer:fine)').matches) sq.focus(); }, 560); }
