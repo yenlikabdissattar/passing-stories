@@ -24,12 +24,14 @@ The images in `archive/img/` are copies of the archive's own preview images (KOG
 ## What's inside
 
 - Map of Sinchon you can drag and zoom, with 21 history pins (13 stories + 8 added from the archive) and walking routes. It opens on you, with the nearest story you haven't kept at the bottom.
+- All 93 archive records on the map as small square pins (round pins are stories). Zoom in to see their photos; tap one to see it full size with its date, place, description and source link. Records that cover the whole area sit in the middle of Sinchon; positions of the others are approximate unless the record names an address.
 - Search by place name (English or Korean), year, topic or words in the story
 - A story for every place: a 1-minute summary and a longer detailed version (2–5 min), with archive photos inside the story. The Yun Dong-ju stone has the full 5-minute version.
 - Archive button: all 93 Seoul Historical Archive records about Sinchon, filtered by photos, maps and decade, each opening full size with its source link. Place cards show the archive photos for that spot. Images are saved in `archive/img/`.
 - Year buttons on the map: 1942, 1927 and 1861 maps, and the 1420s (King Sejong's Yeonhuigung), with a slider to fade into today's map
-- Atlas: kept stories become stamps; turn one over to add a photo and a short note. After keeping, the app shows how many are kept and the next place nearby.
+- Atlas: kept stories become stamps (it shows how many you've kept, not a total to finish); turn one over to add a photo and a short note. After keeping, the app suggests the next place nearby.
 - English and Korean (EN / 한 button). Story texts are in English for now; everything around them is in both languages.
+- Account tab (design only): sign in with Google, Apple or email, then see your stamps, reading and notes, sign out or delete the account. Sign-in is simulated: nothing leaves the phone and no password is stored.
 - A 3-step tutorial; the rest is explained by one-time tips the first time you meet it
 
 ## Credits
