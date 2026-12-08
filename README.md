@@ -6,9 +6,10 @@ Team 5 hi-fi prototype for the Interaction Design course (Yonsei UIC, Fall 2026)
 **Open it:** https://yenlikabdissattar.github.io/passing-stories/
 
 - On a phone it fills the screen like an app. In Safari use Share > Add to Home Screen (Chrome: menu > Add to Home screen) to open it full screen.
-- On a laptop you see the phone next to a list of every screen.
+- On a laptop you see the phone. The ‹ Screens › bar at the top steps through every screen and opens the full list.
+- For user tests, open https://yenlikabdissattar.github.io/passing-stories/?test (hides the Screens bar). Add `&fresh` for each new participant (`?test&fresh`): it clears the stamps, reading history and tips saved on that device.
 
-This is a class demo with sample data. Field notes (beta) are stored only in your own browser. Please don't enter personal information.
+This is a class demo with sample data. Kept stamps, notes and photos are stored only in your own browser. Please don't enter personal information.
 
 ## Sinchon Archive Finds (updated daily)
 
@@ -22,13 +23,14 @@ The images in `archive/img/` are copies of the archive's own preview images (KOG
 
 ## What's inside
 
-- Map of Sinchon you can drag and zoom, with 21 history pins (13 stories + 8 added from the archive) and walking routes
+- Map of Sinchon you can drag and zoom, with 21 history pins (13 stories + 8 added from the archive) and walking routes. It opens on you, with the nearest story you haven't kept at the bottom.
+- Search by place name (English or Korean), year, topic or words in the story
 - A story for every place: a 1-minute summary and a longer detailed version (2–5 min), with archive photos inside the story. The Yun Dong-ju stone has the full 5-minute version.
 - Archive button: all 93 Seoul Historical Archive records about Sinchon, filtered by photos, maps and decade, each opening full size with its source link. Place cards show the archive photos for that spot. Images are saved in `archive/img/`.
-- Era button: 1942, 1927 and 1861 maps, and the 1420s (King Sejong's Yeonhuigung)
-- Detailed, Simple and Terrain (contour) map styles
-- English and Korean (EN / 한 button)
-- Field notes beta: take a photo, write a short note
+- Year buttons on the map: 1942, 1927 and 1861 maps, and the 1420s (King Sejong's Yeonhuigung), with a slider to fade into today's map
+- Atlas: kept stories become stamps; turn one over to add a photo and a short note. After keeping, the app shows how many are kept and the next place nearby.
+- English and Korean (EN / 한 button). Story texts are in English for now; everything around them is in both languages.
+- A 3-step tutorial; the rest is explained by one-time tips the first time you meet it
 
 ## Credits
 

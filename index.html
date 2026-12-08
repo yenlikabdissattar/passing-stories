@@ -1240,6 +1240,118 @@ html[lang=ko] .arc-meta h3,html[lang=ko] .arc-top h2{font-family:var(--ko);font-
 .more a:first-of-type{border-top:0;margin-top:6px}
 .more a small{display:block;font:400 12px/16px var(--ui);color:rgba(255,255,255,.6)}
 .more a svg{width:16px;height:16px;flex:none;opacity:.7}
+/* ---------- 12/09 review: readable outdoors, finger-sized, new pieces ---------- */
+/* user tests: ?test hides the screen bar and the side list */
+body.testmode .mnav,body.testmode .msheet,body.testmode .side{display:none!important}
+/* type: nothing under 12 px; sizes 12 · 14 · 17 · 20 · 24 · 34 */
+.t-cap{font-size:12px;line-height:16px;letter-spacing:1px}
+.plab{height:32px;padding:0 12px 0 5px;font:600 12px/1 var(--ui);letter-spacing:0}
+.plab i{width:22px;height:22px;border-radius:11px;font-size:12px}
+.pmk .plab{top:-16px}
+.pmk .plab.flip{left:auto;right:14px;flex-direction:row-reverse;padding:0 5px 0 12px}
+.pmk .plab.hid{display:none!important}
+.nb-meta{font-size:14px;line-height:19px}
+.nb-dist{font-size:14px}.nb-dist small{font-size:12px;line-height:16px}
+.ychip{width:64px}.ychip small{font-size:12px;line-height:15px}
+.st .t-cap{font-size:12px;line-height:15px;letter-spacing:.4px}.st .yr{font-size:12px;line-height:16px;letter-spacing:0}
+.tabbar span{font-size:12px}
+.ph-badge{height:26px;font-size:12px}
+.lm-credit{font-size:12px;line-height:14px}
+.arc-tile b,.arc-btn i,.acard-hint,.elev{font-size:12px}
+.era-card small{font-size:12px;line-height:16px}
+.flip .front .fr-hint{font-size:12px}
+/* place names in lists, cards and search: plain Inter, easier to read than Cinzel capitals */
+.nb-txt .t-l,.lrow .t-l,.acard .t-l{font-family:var(--ui);font-weight:600;text-transform:none;letter-spacing:-.1px}
+.nb-txt .t-l,.lrow .t-l{font-size:17px;line-height:22px}
+.acard .t-l{font-size:24px;line-height:29px}
+/* every tap target at least 44 px */
+.seg span{height:44px;border-radius:22px;font-size:14px}
+.maptop .era-seg span{font-size:14px;padding:0 8px}
+.chip,.nb-chips span,.arc-fil span{height:44px;border-radius:22px}
+.nb-chips span{line-height:44px;font-size:14px;padding:0 16px}
+.arc-fil span{font-size:14px}
+.arc-btn,.era-btn{height:44px;top:120px}
+.lm-back{height:44px;top:120px;border-radius:22px}
+.acard-x,.acard-nav button,.rhead .circ{width:44px;height:44px;border-radius:22px}
+.skip{height:44px;border-radius:22px}
+#term .circ,#term2 .circ{width:44px!important;height:44px!important}
+.sway .btn,.offline b,.era-card .btn.text{height:44px}
+/* welcome: a visible Start button; Chinese and Japanese marked "soon" */
+.wel-go{position:absolute;left:24px;right:24px;bottom:42px;display:flex;flex-direction:column;align-items:center;gap:12px;z-index:3}
+.wel-or{font:500 13px/1 var(--ui);color:rgba(255,255,255,.72)}
+.wel-body .langs{gap:6px;flex-wrap:nowrap}.wel-body .langs .chip{padding:0 13px}
+.chip.soon{opacity:.7;border:1px dashed rgba(255,255,255,.5);flex-direction:column;gap:1px;line-height:1.05}
+.chip.soon small{font:500 12px/1 var(--ui);opacity:.85}
+/* nearest story at the bottom of the map, and its pin */
+.nb-next{padding:0 16px}
+.nb.open .nb-next{display:none}
+.nb:not(.open) .nb-chips,.nb:not(.open) .nb-list{visibility:hidden}
+.nx{display:flex;align-items:center;gap:12px;padding:10px;border-radius:22px;background:rgba(255,255,255,.75);box-shadow:0 4px 16px rgba(0,0,0,.06);cursor:pointer}
+.nx-th,.nb-th,.s-th{position:relative;flex:none;overflow:hidden;background:#C8D7DC}
+.nx-th{width:64px;height:64px;border-radius:16px}
+.nb-th{width:56px;height:56px;border-radius:14px}
+.s-th{width:48px;height:48px;border-radius:12px;background:rgba(255,255,255,.14)}
+.nx-th img,.nx-th .bg,.nb-th img,.nb-th .bg,.s-th img,.s-th .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center}
+.nb-th>.seal:first-child,.s-th>.seal:first-child,.nx-th>.seal:first-child{margin:0}
+.nb-th>img+.seal,.nb-th>.bg+.seal{position:absolute!important;right:3px;bottom:3px;background:rgba(255,255,255,.9)}
+.nx-t{flex:1;min-width:0}
+.nx-t .t-cap{display:block;color:var(--accent)}
+.nx-t b{display:block;margin-top:2px;font:600 17px/22px var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx-t small{display:block;font:500 14px/19px var(--ui);color:var(--ink2)}
+.nx-go{width:auto;height:44px;padding:0 20px;font-size:15px;flex:none}
+.pmk.next .pin{background:var(--accent);box-shadow:0 0 0 6px rgba(27,59,245,.2),0 2px 8px rgba(0,0,0,.25)}
+.pmk.next .plab{display:flex}
+.pmk.next .plab i{background:var(--accent)}
+/* search */
+.sfield input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:#fff;font:500 18px/1 var(--ui);-webkit-appearance:none;appearance:none}
+.sfield input::placeholder{color:rgba(255,255,255,.55)}
+.sfield input::-webkit-search-cancel-button{filter:invert(1)}
+.s-cancel{color:#fff;flex:none}
+.sbody{position:absolute;left:16px;right:16px;top:130px;bottom:0;z-index:5;overflow-y:auto;padding-bottom:40px;color:#fff;scrollbar-width:none}
+.sbody::-webkit-scrollbar{display:none}
+.s-sec{margin-bottom:22px}.s-sec>.t-cap{display:block;margin:0 6px 10px;opacity:.72}
+.s-chips{display:flex;flex-wrap:wrap;gap:8px}
+.s-list{border-radius:24px;overflow:hidden}
+.sbody .srow{gap:14px;padding:10px 16px 10px 10px}
+.s-t{flex:1;min-width:0}.s-t b{display:block;font:600 17px/22px var(--ui)}.s-t small{display:block;font:500 14px/19px var(--ui);opacity:.72}
+.s-d{font:600 14px/1 var(--ui);opacity:.8;white-space:nowrap}
+.s-none{border-radius:24px;padding:18px}.s-none p{font:400 16px/23px var(--ui);margin:0 0 14px}
+/* story in Korean: say once, in the text, that the story itself is in English */
+.en-only{display:none;margin:0 0 20px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);font:500 14px/20px var(--ui);color:rgba(255,255,255,.8)}
+html[lang=ko] .en-only{display:block}
+html[lang=ko] .t-xl,html[lang=ko] .t-l{word-break:keep-all;letter-spacing:0}
+/* keep: progress and the next place */
+.keep-after{position:absolute;left:0;right:0;bottom:84px;display:none;flex-direction:column;gap:16px}
+.keep-after.on{display:flex}
+.kprog{height:6px;border-radius:3px;background:rgba(255,255,255,.2);overflow:hidden}
+.kprog i{display:block;width:0;height:100%;border-radius:3px;background:#fff;transition:width 900ms var(--soft) 300ms}
+.knext{height:auto;min-height:64px;justify-content:space-between;gap:12px;padding:10px 20px;text-align:left}
+.knext span{min-width:0}
+.knext small{display:block;font:600 12px/16px var(--ui);letter-spacing:1px;text-transform:uppercase;opacity:.72}
+.knext b{display:block;font:600 17px/22px var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.knext em{font:500 14px/1 var(--ui);font-style:normal;opacity:.8;white-space:nowrap}
+/* stamps still to collect: faint outline instead of a bare number */
+.gslot{width:92px;height:92px;border-radius:10px;border:1.5px dashed rgba(17,17,18,.22);display:grid;place-items:center}
+.gslot .seal{background:none!important;box-shadow:none!important;color:#7F9196;opacity:.55;transform:none!important}
+.gslot .seal::after{display:none}
+/* old maps: fade into today's map */
+.era-fade{display:flex;align-items:center;gap:10px;margin:12px 0 0;font:600 14px/1 var(--ui);color:var(--ink)}
+.era-fade input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--accent);cursor:pointer}
+.era-card .era-fhint{font:500 12px/16px var(--ui);color:var(--ink2);margin:0}
+.era-map{transition:opacity 120ms linear}
+.era-view.fading{background:transparent;pointer-events:none}
+.era-view.fading .era-map{background:transparent}
+.era-view.fading .era-card{pointer-events:auto}
+/* one-time tips */
+.tip{position:absolute;z-index:60;max-width:272px;padding:14px 16px 12px;border-radius:18px;background:rgba(22,24,26,.92);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25);visibility:hidden;opacity:0;transform:translateY(6px);transition:opacity 360ms var(--soft),transform 360ms var(--soft),visibility 0s 360ms}
+.tip.show{visibility:visible;opacity:1;transform:none;transition:opacity 360ms var(--soft),transform 360ms var(--soft)}
+.tip p{margin:0 0 10px;font:500 15px/21px var(--ui)}
+.tip button{display:block;height:44px;margin:0 0 0 auto;padding:0 18px;border:0;border-radius:22px;background:#fff;color:var(--ink);font:600 14px/1 var(--ui);cursor:pointer}
+.tip::before{content:"";position:absolute;width:14px;height:14px;background:inherit;transform:rotate(45deg)}
+.tip[data-arrow=up]::before{top:-6px;left:var(--ax,40px)}
+.tip[data-arrow=down]::before{bottom:-6px;left:var(--ax,40px)}
+.tip[data-arrow=right]::before{right:-6px;top:var(--ax,18px)}
+.tip[data-arrow=""]::before{display:none}
 </style>
 </head>
 <body>
@@ -1257,7 +1369,7 @@ html[lang=ko] .arc-meta h3,html[lang=ko] .arc-top h2{font-family:var(--ko);font-
   <p class="msheet-foot">Class demo with sample data. Inside the app, tap and swipe as usual; use ‹ › above to step through every screen.</p>
 </div>
 <aside class="side" id="side" aria-label="About this prototype and all screens"><button class="side-x" id="sideX" aria-label="Close">×</button>
-  <div class="kick">Team 5 · Hi-fi prototype v12 · 18 Nov 2026</div>
+  <div class="kick">Team 5 · Hi-fi prototype v13 · 9 Dec 2026</div>
   <h1>Passing Stories</h1>
   <p>Greyscale glass with one blue accent; stamps are red ink on pale-blue paper, and older histories leave more worn stamps. A year rail beside each story shows which year you are reading about. Swipe to start, a tutorial that points at the real controls, and stories you scroll down like a webtoon, in a summary or detailed version, with voice-over if you want it.</p>
   <div class="grp">First time</div>
@@ -1311,10 +1423,10 @@ html[lang=ko] .arc-meta h3,html[lang=ko] .arc-top h2{font-family:var(--ko);font-
   <div class="bg im-welcome"></div><div class="veil-wel"></div>
   <div class="wel-body">
     <h1 class="t-xl" style="font-size:40px;line-height:1.15">Passing<br>Stories</h1>
-    <div class="langs"><span class="chip on welcome-lang tap" data-l="en" data-setlang="en">English</span><span class="chip glass-d welcome-lang tap" data-l="ko" data-setlang="ko">한국어</span><span class="chip glass-d tap" data-setlang="zh">中文</span><span class="chip glass-d tap" data-setlang="ja">日本語</span></div>
+    <div class="langs"><span class="chip on welcome-lang tap" data-l="en" data-setlang="en">English</span><span class="chip glass-d welcome-lang tap" data-l="ko" data-setlang="ko">한국어</span><span class="chip glass-d tap soon" data-setlang="zh">中文<small data-i18n="soon">Soon</small></span><span class="chip glass-d tap soon" data-setlang="ja">日本語<small data-i18n="soon">Soon</small></span></div>
     <p class="wel-demo" data-i18n="demo">Class demo · notes stay on this device only. Please don't add personal information.</p>
   </div>
-  <div class="swipe-go" data-go="tutorial">Swipe to start<span class="chev"><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><svg class="i" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></div>
+  <div class="wel-go"><button class="btn acc tap" data-go="tutorial" data-i18n="start">Start</button><span class="wel-or" data-i18n="orSwipe">or swipe</span></div>
 </section>
 
 <!-- 02 How to use: coach marks over the real controls -->
@@ -1341,19 +1453,14 @@ html[lang=ko] .arc-meta h3,html[lang=ko] .arc-top h2{font-family:var(--ko);font-
     <div style="position:absolute;left:16px;right:16px;top:430px;height:270px;border-radius:24px;overflow:hidden"><div class="bg im-pinson look-bg"></div><span class="chip glass-d look-chip" style="left:14px;top:14px"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>Look here</span></div>
   </div>
   <div class="spot" id="spot"></div>
-  <button class="skip glass-d tap" data-go="permission">Skip</button>
+  <button class="skip glass-d tap" data-go="permission" data-i18n="skip">Skip</button>
   <div class="coach glass-d" id="coach">
     <div class="track" id="coachTrack">
-      <div class="cpage"><div class="t-cap">The map</div><p class="t-b">Each pin is a place with a story. Tap a pin or its name to open it.</p></div>
-      <div class="cpage"><div class="t-cap">Maps through the years</div><p class="t-b">Tap a year to see this area on an old map, back to the 1420s.</p></div>
-      <div class="cpage"><div class="t-cap">Stories near you</div><p class="t-b">Stories around you are listed here, closest first. Drag the list up to see them all.</p></div>
-      <div class="cpage"><div class="t-cap">Reading</div><p class="t-b">Stories scroll down. Choose the summary, or switch to the detailed version for more.</p></div>
-      <div class="cpage"><div class="t-cap">Listening</div><p class="t-b">Tap the headphones to have the story read aloud while you look around.</p></div>
-      <div class="cpage"><div class="t-cap">Year rail</div><p class="t-b">The rail on the right shows which year you're reading about, and how long ago that was. Tap a dot to jump there.</p></div>
-      <div class="cpage"><div class="t-cap">Look here</div><p class="t-b">This marks the spot in front of you. Look up from the phone and find it.</p></div>
-      <div class="cpage"><div class="t-cap">Atlas</div><p class="t-b">Stories you keep are saved here as stamps. The older the history, the more worn its stamp.</p></div>
+      <div class="cpage"><div class="t-cap" data-i18n="cT1">The map</div><p class="t-b" data-i18n="cB1">Each pin is a place with a story. Tap a pin, or the nearest story at the bottom, to open it.</p></div>
+      <div class="cpage"><div class="t-cap" data-i18n="cT2">Reading</div><p class="t-b" data-i18n="cB2">Read the 1-minute summary or the detailed version. The headphones read it aloud while you look around.</p></div>
+      <div class="cpage"><div class="t-cap" data-i18n="cT3">Atlas</div><p class="t-b" data-i18n="cB3">Keep a story and its stamp lands in your Atlas. The older the history, the more worn the stamp.</p></div>
     </div>
-    <div class="coach-foot"><div class="dots" id="coachDots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button class="chip on tap" id="coachNext">Next</button></div>
+    <div class="coach-foot"><div class="dots" id="coachDots"><i class="on"></i><i></i><i></i></div><button class="chip on tap" id="coachNext">Next</button></div>
   </div>
 </section>
 
@@ -1362,10 +1469,10 @@ html[lang=ko] .arc-meta h3,html[lang=ko] .arc-top h2{font-family:var(--ko);font-
   <div class="bg im-underwood soft"></div><div class="veil-d"></div>
   <div class="perm glass-d">
     <div class="ico"><svg class="i" viewBox="0 0 24 24" style="width:28px;height:28px"><path d="M12 21s-6.5-5.6-6.5-11A6.5 6.5 0 0 1 18.5 10c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
-    <h2 class="t-l">Allow location?</h2>
-    <p class="t-b">Used only to show stories near you.</p>
-    <button class="btn acc tap" data-go="map" data-tr="tab">Allow</button>
-    <button class="btn text tap" data-go="s-location" data-tr="tab">Not now</button>
+    <h2 class="t-l" data-i18n="permT">Allow location?</h2>
+    <p class="t-b" data-i18n="permB">Used only to show stories near you.</p>
+    <button class="btn acc tap" data-go="map" data-tr="tab" data-i18n="allow">Allow</button>
+    <button class="btn text tap" data-go="s-location" data-tr="tab" data-i18n="notNow">Not now</button>
   </div>
 </section>
 
@@ -1452,12 +1559,8 @@ html[lang=ko] .arc-meta h3,html[lang=ko] .arc-top h2{font-family:var(--ko);font-
 <!-- 06 Search -->
 <section class="scr" id="search" data-tone="dark">
   <div class="bg im-underwood soft"></div><div class="veil-d"></div>
-  <div class="sfield glass-d"><svg class="i" viewBox="0 0 24 24" style="opacity:.7"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span class="q">yun<span class="caret"></span></span><button class="chip tap" data-back="1" style="color:#fff">Cancel</button></div>
-  <div class="slist glass-d">
-    <div class="srow tap" data-go="place" data-tr="sheet"><span class="t-l" style="font-size:22px">Yun Dong-ju Stone</span><span class="t-s">257 m</span></div>
-    <div class="srow tap" data-pin="0"><span class="t-l" style="font-size:22px">Underwood Hall</span><span class="t-s">64 m</span></div>
-    <div class="srow tap" data-pin="2"><span class="t-l" style="font-size:22px">Stimson Hall</span><span class="t-s">53 m</span></div>
-  </div>
+  <div class="sfield glass-d"><svg class="i" viewBox="0 0 24 24" style="opacity:.7"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="sq" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search places" data-i18n-ph="searchPh" placeholder="Places, years, topics"><button class="chip tap s-cancel" data-back="1" data-i18n="cancel">Cancel</button></div>
+  <div class="sbody" id="sbody"></div>
 </section>
 
 <!-- 07 Place card -->
@@ -1469,7 +1572,7 @@ html[lang=ko] .arc-meta h3,html[lang=ko] .arc-top h2{font-family:var(--ko);font-
     <h1 class="t-l">Yun Dong-ju Poetry Stone</h1>
     <div class="ko">윤동주 시비</div>
     <div class="seg" id="placeSeg"><span class="on" data-ver="summary">Summary · 1 min</span><span data-ver="detailed">Detailed · 5 min</span></div>
-    <div class="prow"><button class="btn acc tap" data-act="read">Read</button><button class="circ tap" data-act="listen" aria-label="Listen"><svg class="i" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.5"/><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.5"/></svg></button></div>
+    <div class="prow"><button class="btn acc tap" data-act="read" data-i18n="readBtn">Read</button><button class="circ tap" data-act="listen" aria-label="Listen"><svg class="i" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3.5" y="13.5" width="4" height="6.5" rx="1.5"/><rect x="16.5" y="13.5" width="4" height="6.5" rx="1.5"/></svg></button></div>
   </div>
 </section>
 
@@ -1527,10 +1630,10 @@ html[lang=ko] .arc-meta h3,html[lang=ko] .arc-top h2{font-family:var(--ko);font-
     </article>
 
     <div style="padding:0 16px"><div class="endcard glass-d">
-      <span class="t-cap">End of the story</span>
-      <h2 class="t-l">Keep it in your Atlas?</h2>
-      <button class="btn acc tap" data-go="keep">Keep this story</button>
-      <button class="btn text tap" data-go="map" data-tr="tab" style="color:#fff">Back to the map</button>
+      <span class="t-cap" data-i18n="endT">End of the story</span>
+      <h2 class="t-l" data-i18n="endQ">Keep it in your Atlas?</h2>
+      <button class="btn acc tap" data-go="keep" data-i18n="keepStory">Keep this story</button>
+      <button class="btn text tap" data-go="map" data-tr="tab" style="color:#fff" data-i18n="backMap">Back to the map</button>
     </div></div>
   </div>
 </section>
@@ -1539,17 +1642,17 @@ html[lang=ko] .arc-meta h3,html[lang=ko] .arc-top h2{font-family:var(--ko);font-
 <section class="scr" id="term" data-tone="dark">
   <div class="bg im-pinson soft"></div><div class="veil-d"></div>
   <div class="sheet glass-w" data-drag="back" style="top:430px"><div class="grab"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center"><span class="t-cap" style="color:var(--ink2)">Term</span><button class="circ tap" data-back="1" style="width:34px;height:34px;background:rgba(17,17,18,.07)" aria-label="Close"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
-    <h2 class="t-l" style="margin-top:6px">Yonhi College</h2><div class="ko">연희전문학교</div>
-    <p class="t-b" style="margin-top:14px;color:var(--ink2)">The old name of Yonsei University. It was founded in 1915 by the American missionary Horace G. Underwood, called Yonhi College from 1917, and joined Severance Medical College to become Yonsei in 1957.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="t-cap" style="color:var(--ink2)" data-i18n="term">Term</span><button class="circ tap" data-back="1" style="width:34px;height:34px;background:rgba(17,17,18,.07)" aria-label="Close"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+    <h2 class="t-l" style="margin-top:6px" data-i18n="t1h">Yonhi College</h2><div class="ko" data-i18n="t1k">연희전문학교</div>
+    <p class="t-b" style="margin-top:14px;color:var(--ink2)" data-i18n="t1b">The old name of Yonsei University. It was founded in 1915 by the American missionary Horace G. Underwood, called Yonhi College from 1917, and joined Severance Medical College to become Yonsei in 1957.</p>
   </div>
 </section>
 <section class="scr" id="term2" data-tone="dark">
   <div class="bg im-pinson soft"></div><div class="veil-d"></div>
   <div class="sheet glass-w" data-drag="back" style="top:430px"><div class="grab"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center"><span class="t-cap" style="color:var(--ink2)">Term</span><button class="circ tap" data-back="1" style="width:34px;height:34px;background:rgba(17,17,18,.07)" aria-label="Close"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
-    <h2 class="t-l" style="margin-top:6px">Japanese colonial rule</h2><div class="ko">일제강점기</div>
-    <p class="t-b" style="margin-top:14px;color:var(--ink2)">Japan ruled Korea from 1910 to 1945. In the later years, schools were made to teach in Japanese and Korean was pushed out of public life.</p>
+    <div style="display:flex;justify-content:space-between;align-items:center"><span class="t-cap" style="color:var(--ink2)" data-i18n="term">Term</span><button class="circ tap" data-back="1" style="width:34px;height:34px;background:rgba(17,17,18,.07)" aria-label="Close"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button></div>
+    <h2 class="t-l" style="margin-top:6px" data-i18n="t2h">Japanese colonial rule</h2><div class="ko" data-i18n="t2k">일제강점기</div>
+    <p class="t-b" style="margin-top:14px;color:var(--ink2)" data-i18n="t2b">Japan ruled Korea from 1910 to 1945. In the later years, schools were made to teach in Japanese and Korean was pushed out of public life.</p>
   </div>
 </section>
 
@@ -1561,19 +1664,20 @@ html[lang=ko] .arc-meta h3,html[lang=ko] .arc-top h2{font-family:var(--ko);font-
     <h2 class="t-xl" id="keepTitle">Keep this story?</h2>
     <p class="t-b" id="keepSub">It's saved to your Atlas as a stamp.</p>
     <div class="keep-acts" id="keepActs">
-      <button class="btn acc tap" data-act="keep">Keep</button>
+      <button class="btn acc tap" data-act="keep" data-i18n="keepBtn">Keep</button>
       <button class="btn glass-d tap" data-act="photo" id="photoBtn"><svg class="i" viewBox="0 0 24 24"><path d="M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg><span>Add a photo</span></button>
-      <button class="btn text tap" data-go="map" data-tr="tab">Not now</button>
+      <button class="btn text tap" data-go="map" data-tr="tab" data-i18n="notNow">Not now</button>
     </div>
+    <div class="keep-after" id="keepAfter"><div class="kprog"><i id="keepBar"></i></div><button class="btn glass-d tap knext" id="keepNext"></button></div>
   </div>
-  <div class="toast glass-d" id="keepToast"><span class="t-s">Saved to your Atlas</span><b class="tap" data-go="atlas" data-tr="tab">View</b></div>
+  <div class="toast glass-d" id="keepToast"><span class="t-s" id="keepToastT">Saved to your Atlas</span><b class="tap" data-go="atlas" data-tr="tab" data-i18n="view">View</b></div>
 </section>
 
 <!-- 14 Atlas: kept -->
 <section class="scr" id="atlas" data-tone="light">
   <div class="bg im-underwood soft"></div><div class="veil-w"></div>
-  <div class="ahead"><h1 class="t-xl">Atlas</h1><div class="abig" id="atlasCount">0<i>/21</i></div></div>
-  <div class="seg glass-l aseg"><span class="on">Kept</span><span data-go="seen" data-tr="fade">Seen</span></div>
+  <div class="ahead"><h1 class="t-xl" data-i18n="atlas">Atlas</h1><div class="abig" id="atlasCount">0<i>/21</i></div></div>
+  <div class="seg glass-l aseg"><span class="on" data-i18n="kept">Kept</span><span data-go="seen" data-tr="fade" data-i18n="seen">Seen</span></div>
   <div class="stamps" id="stampGrid"></div>
   <div class="flipwrap" id="flipWrap" aria-hidden="true">
     <div class="flip" id="flip" role="dialog" aria-modal="true" aria-label="Stamp">
@@ -1587,8 +1691,8 @@ html[lang=ko] .arc-meta h3,html[lang=ko] .arc-top h2{font-family:var(--ko);font-
 <!-- 15 Atlas: seen -->
 <section class="scr" id="seen" data-tone="light">
   <div class="bg im-underwood soft"></div><div class="veil-w"></div>
-  <div class="ahead"><h1 class="t-xl">Atlas</h1><div class="abig" id="seenCount">0<i>/21</i></div></div>
-  <div class="seg glass-l aseg"><span data-go="atlas" data-tr="fade">Kept</span><span class="on">Seen</span></div>
+  <div class="ahead"><h1 class="t-xl" data-i18n="atlas">Atlas</h1><div class="abig" id="seenCount">0<i>/21</i></div></div>
+  <div class="seg glass-l aseg"><span data-go="atlas" data-tr="fade" data-i18n="kept">Kept</span><span class="on" data-i18n="seen">Seen</span></div>
   <div class="lcard glass-l" id="seenList"></div>
   <div class="tabbar glass-l"><span data-go="map" data-tr="tab"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg>Map</span><span class="on"><svg class="i" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2"/><path d="M8.5 9.5h7M8.5 13h7M8.5 16.5h4"/></svg>Atlas</span></div>
 </section>
@@ -1597,7 +1701,7 @@ html[lang=ko] .arc-meta h3,html[lang=ko] .arc-top h2{font-family:var(--ko);font-
 <section class="scr" id="s-loading" data-tone="light">
   <div class="bg im-map" style="opacity:.5"></div>
   <div class="me" style="left:139px;top:196px"></div>
-  <div class="nearby glass-l tap" data-go="map" data-tr="fade"><div><span class="t-cap" style="color:var(--ink2)">Looking within 800 m</span><div class="t-l">Finding stories…</div></div><div class="spin"></div></div>
+  <div class="nearby glass-l tap" data-go="map" data-tr="fade"><div><span class="t-cap" style="color:var(--ink2)" data-i18n="looking">Looking within 800 m</span><div class="t-l" data-i18n="finding">Finding stories…</div></div><div class="spin"></div></div>
   <div class="tabbar glass-l"><span class="on"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg>Map</span><span><svg class="i" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2"/><path d="M8.5 9.5h7M8.5 13h7M8.5 16.5h4"/></svg>Atlas</span></div>
 </section>
 
@@ -1605,10 +1709,10 @@ html[lang=ko] .arc-meta h3,html[lang=ko] .arc-top h2{font-family:var(--ko);font-
 <section class="scr" id="s-location" data-tone="light">
   <div class="bg im-map soft" style="opacity:.7"></div>
   <div class="state glass-l">
-    <h2 class="t-l">Location is off</h2>
-    <p class="t-b">It's only used to show stories nearby.</p>
-    <button class="btn acc tap" data-go="map" data-tr="fade">Turn on location</button>
-    <button class="btn text tap" data-go="map" data-tr="fade">Pick a place on the map</button>
+    <h2 class="t-l" data-i18n="locOffT">Location is off</h2>
+    <p class="t-b" data-i18n="locOffB">It's only used to show stories nearby.</p>
+    <button class="btn acc tap" data-go="map" data-tr="fade" data-i18n="locOn">Turn on location</button>
+    <button class="btn text tap" data-go="map" data-tr="fade" data-i18n="pickPlace">Pick a place on the map</button>
   </div>
   <div class="tabbar glass-l"><span class="on"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg>Map</span><span><svg class="i" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2"/><path d="M8.5 9.5h7M8.5 13h7M8.5 16.5h4"/></svg>Atlas</span></div>
 </section>
@@ -1618,9 +1722,9 @@ html[lang=ko] .arc-meta h3,html[lang=ko] .arc-top h2{font-family:var(--ko);font-
   <div class="bg im-map2"></div><div class="ring"></div>
   <div class="me" style="left:186px;top:371px"></div>
   <div class="state glass-l">
-    <h2 class="t-l">No stories here yet</h2>
-    <p class="t-b">The nearest is Yonsei Main Gate, 1.2 km away.</p>
-    <button class="btn acc tap" data-go="map" data-tr="fade">Show it</button>
+    <h2 class="t-l" data-i18n="noStoryT">No stories here yet</h2>
+    <p class="t-b" data-i18n="noStoryB">The nearest is Yonsei Main Gate, 1.2 km away.</p>
+    <button class="btn acc tap" data-go="map" data-tr="fade" data-i18n="showIt">Show it</button>
   </div>
   <div class="tabbar glass-l"><span class="on"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg>Map</span><span><svg class="i" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2"/><path d="M8.5 9.5h7M8.5 13h7M8.5 16.5h4"/></svg>Atlas</span></div>
 </section>
@@ -1641,13 +1745,13 @@ html[lang=ko] .arc-meta h3,html[lang=ko] .arc-top h2{font-family:var(--ko);font-
 <!-- S5 Atlas empty -->
 <section class="scr" id="s-atlas" data-tone="light">
   <div class="bg im-underwood soft"></div><div class="veil-w"></div>
-  <div class="ahead"><h1 class="t-xl">Atlas</h1><div class="abig">0<i>/5</i></div></div>
-  <div class="seg glass-l aseg"><span class="on">Kept</span><span>Seen</span></div>
-  <div class="stamps"><div class="st"><div class="eslot">01</div></div><div class="st"><div class="eslot">02</div></div><div class="st"><div class="eslot">03</div></div></div>
+  <div class="ahead"><h1 class="t-xl" data-i18n="atlas">Atlas</h1><div class="abig">0<i>/21</i></div></div>
+  <div class="seg glass-l aseg"><span class="on" data-i18n="kept">Kept</span><span data-i18n="seen">Seen</span></div>
+  <div class="stamps" data-ghosts="3"></div>
   <div class="state glass-l" style="bottom:110px">
-    <h2 class="t-l">Nothing kept yet</h2>
-    <p class="t-b">Finish a story and keep it as a stamp.</p>
-    <button class="btn acc tap" data-go="map" data-tr="tab">Find a story</button>
+    <h2 class="t-l" data-i18n="emptyAtlasT">Nothing kept yet</h2>
+    <p class="t-b" data-i18n="emptyAtlasB">Finish a story and keep it as a stamp.</p>
+    <button class="btn acc tap" data-go="map" data-tr="tab" data-i18n="findStory">Find a story</button>
   </div>
   <div class="tabbar glass-l"><span data-go="map" data-tr="tab"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg>Map</span><span class="on"><svg class="i" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="15" rx="2"/><path d="M8.5 9.5h7M8.5 13h7M8.5 16.5h4"/></svg>Atlas</span></div>
 </section>
@@ -1655,10 +1759,10 @@ html[lang=ko] .arc-meta h3,html[lang=ko] .arc-top h2{font-family:var(--ko);font-
 <!-- S6 No connection -->
 <section class="scr" id="s-offline" data-tone="light">
   <div class="bg im-underwood soft"></div><div class="veil-w"></div>
-  <div class="ahead"><h1 class="t-xl">Atlas</h1><div class="abig">2<i>/5</i></div></div>
-  <div class="offline glass-d"><svg class="i" viewBox="0 0 24 24"><path d="m3 3 18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.8a10 10 0 0 1 4.3-2.4M19 12.8a10 10 0 0 0-2.8-1.9M2 9.3a15 15 0 0 1 5.4-3.1M22 9.3a15 15 0 0 0-10-3.8"/></svg><span class="t-s">Offline. Kept stories still open.</span><b data-go="atlas" data-tr="fade">Retry</b></div>
+  <div class="ahead"><h1 class="t-xl" data-i18n="atlas">Atlas</h1><div class="abig">2<i>/21</i></div></div>
+  <div class="offline glass-d"><svg class="i" viewBox="0 0 24 24"><path d="m3 3 18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.8a10 10 0 0 1 4.3-2.4M19 12.8a10 10 0 0 0-2.8-1.9M2 9.3a15 15 0 0 1 5.4-3.1M22 9.3a15 15 0 0 0-10-3.8"/></svg><span class="t-s" data-i18n="offline">Offline. Kept stories still open.</span><b data-go="atlas" data-tr="fade" data-i18n="retry">Retry</b></div>
   <div class="stamps" style="top:212px">
-    <div class="st" data-soon><div class="eslot">01</div><span class="t-cap dim">Underwood Hall<span class="yr">1924</span></span></div>
+    <div class="st" data-ghost="0"><span class="t-cap dim">Underwood Hall<span class="yr">1924</span></span></div>
     <div class="st tap" data-go="story"><div class="seal w2" style="--wear:.65;width:92px;height:92px;font-size:33px;transform:rotate(-3deg)"><div class="sk"><span>동</span><span>주</span></div></div><span class="t-cap">Yun Dong-ju Stone<span class="yr">1941 · 85 yrs ago</span></span></div>
     <div class="st" data-soon><div class="seal w3" style="--wear:.86;width:92px;height:92px;font-size:25px;transform:rotate(2deg)"><div class="sk"><span>스</span><span>팀</span><span>슨</span></div></div><span class="t-cap">Stimson Hall<span class="yr">1920 · 106 yrs ago</span></span></div>
   </div>
@@ -1700,6 +1804,10 @@ html[lang=ko] .arc-meta h3,html[lang=ko] .arc-top h2{font-family:var(--ko);font-
 (function(){
 const phone = document.getElementById('phone');
 const $ = id => document.getElementById(id);
+// user tests: ?test hides the screen bar and side list; ?fresh clears kept stamps, reading history and tips on this device
+const QS = new URLSearchParams(location.search);
+if (QS.has('test')) document.body.classList.add('testmode');
+if (QS.has('fresh')) { try { Object.keys(localStorage).filter(k => /^ps-/.test(k)).forEach(k => localStorage.removeItem(k)); } catch (e) {} }
 const reduced = () => document.body.classList.contains('rm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SOFT = 'cubic-bezier(.25,.8,.25,1)';
 const NOTES = {
@@ -1794,6 +1902,7 @@ function onShow(s){
   if (s.id === 'atlas' || s.id === 'seen') KEPT.refresh();
   if (/^map/.test(s.id)) { try { LM.attach(s); } catch (err) { say('Live map error: ' + err.message); } }
   if (typeof WAY !== 'undefined') WAY.onShow(s);
+  if (typeof EXTRA !== 'undefined') EXTRA.onShow(s);
 }
 
 /* ---------- swipe pager (used by the tutorial) ---------- */
@@ -1953,6 +2062,13 @@ function applyLang(){
   if (typeof LM !== 'undefined') LM.refresh();
   if (typeof ARC !== 'undefined') ARC.refresh();
   document.documentElement.lang = LANG;
+  if (typeof STORY !== 'undefined') STORY.labels();
+  railYear = null; if (typeof updateRail === 'function' && cur && cur.id === 'story') updateRail();
+  if (typeof EXTRA !== 'undefined') EXTRA.refresh();
+  if (typeof WAY !== 'undefined' && WAY.refresh) WAY.refresh();
+  if (cur && cur.id === 'keep') setKept(KEPT.has(STORY.cur()), true);
+  if (typeof coach !== 'undefined' && cur && cur.id === 'tutorial') coach.set(coach.index, true);
+  syncPhoto();
 }
 function setLang(l){ if (l === LANG) return; LANG = l; applyLang(); say(T('langSet')); }
 
@@ -1966,14 +2082,15 @@ function sealHTML(p, size){
   const w = wearOf(p.y);
   return '<div class="seal' + (p.kept ? '' : ' blank') + wearClass(w) + '" style="--wear:' + w.toFixed(2) + ';width:' + size + 'px;height:' + size + 'px;font-size:' + fs + 'px;transform:rotate(' + (p.kept ? -3 : 0) + 'deg)"><div class="sk">' + p.ko.map(c => '<span>' + c + '</span>').join('') + '</div></div>';
 }
+let THUMB = null;
 function rowsHTML(cat){
   return PLACES.filter(p => cat === 'All' || p.cat === cat).sort((a, b) => a.d - b.d).map(p =>
-    '<div class="nb-row tap" data-pin="' + PLACES.indexOf(p) + '">' + sealHTML(p, 52) +
+    '<div class="nb-row tap" data-pin="' + PLACES.indexOf(p) + '">' + (THUMB ? '<div class="nb-th">' + THUMB(PLACES.indexOf(p)) + (p.kept ? sealHTML(p, 28) : '') + '</div>' : sealHTML(p, 52)) +
     '<div class="nb-txt"><div class="t-l">' + nm(p) + '</div><div class="nb-meta">' + catT(p.cat) + ' · ' + yrT(p) + (p.y ? ' · ' + T('ago', 2026 - p.y) : '') + '</div></div>' +
     '<div class="nb-dist">' + fmtD(p.d || 0) + '<small class="wk">' + T('mw', p.w || '–') + '</small>' + (p.kept ? '<small>' + T('kept') + '</small>' : '') + '</div></div>').join('');
 }
 document.querySelectorAll('[data-nb]').forEach(nb => {
-  nb.innerHTML = '<div class="grab"></div><div class="nb-head"><div><div class="t-l">' + PLACES.length + ' stories near you</div></div></div>' +
+  nb.innerHTML = '<div class="grab"></div><div class="nb-head"><div><div class="t-l">' + PLACES.length + ' stories near you</div></div></div><div class="nb-next"></div>' +
     '<div class="nb-chips">' + CATS.map((c, i) => '<span class="' + (i ? '' : 'on') + '" data-cat="' + c + '">' + c + '</span>').join('') + '</div>' +
     '<div class="nb-list">' + rowsHTML('All') + '</div>';
   if (nb.closest('.mock')) return;
@@ -1985,7 +2102,7 @@ document.querySelectorAll('[data-nb]').forEach(nb => {
   }));
   const head = nb.querySelector('.nb-head'), grab = nb.querySelector('.grab');
   let y0 = 0, dy = 0, down = false, t0 = 0;
-  const startDrag = e => { down = true; dy = 0; y0 = e.clientY; t0 = performance.now(); nb.style.transition = 'none'; };
+  const startDrag = e => { if (e.target.closest('button')) return; down = true; dy = 0; y0 = e.clientY; t0 = performance.now(); nb.style.transition = 'none'; };
   head.addEventListener('pointerdown', startDrag); grab.addEventListener('pointerdown', startDrag);
   window.addEventListener('pointermove', e => {
     if (!down) return; dy = e.clientY - y0; const base = nb.classList.contains('open') ? 0 : 352;
@@ -1997,6 +2114,7 @@ document.querySelectorAll('[data-nb]').forEach(nb => {
     if (Math.abs(dy) < 6) nb.classList.toggle('open');
     else if (dy < -60 || v < -0.4) nb.classList.add('open');
     else if (dy > 60 || v > 0.4) nb.classList.remove('open');
+    if (typeof EXTRA !== 'undefined') EXTRA.tipDone('list');
   };
   window.addEventListener('pointerup', endDrag); window.addEventListener('pointercancel', endDrag);
   // pulling down on the list when it is already at the top also closes the sheet
@@ -2032,14 +2150,10 @@ document.querySelectorAll('[data-nb]').forEach(nb => {
   svg.innerHTML = out;
 })();
 /* ---------- coach-mark tutorial ---------- */
+// three steps; years, the nearby list and the year rail are explained the first time they appear (EXTRA tips)
 const STEPS = [
   { mock: 'map', r: [22, 178, 200, 82, 20] },
-  { mock: 'map', r: [64, 54, 262, 46, 23] },
-  { mock: 'map', r: [6, 550, 378, 198, 30] },
-  { mock: 'story', r: [62, 52, 266, 46, 23] },
-  { mock: 'story', r: [326, 50, 52, 52, 26] },
-  { mock: 'story', r: [320, 104, 66, 600, 30] },
-  { mock: 'story', r: [10, 424, 370, 282, 28] },
+  { mock: 'story', r: [58, 48, 268, 54, 27] },
   { mock: 'map', r: [192, 750, 100, 68, 30] }
 ];
 const spot = $('spot'), coachBox = $('coach'), coachDots = [...$('coachDots').children];
@@ -2051,7 +2165,7 @@ const coach = Pager($('tutorial'), $('coachTrack'), STEPS.length, {
     $('mockMap').classList.toggle('off', s.mock !== 'map'); $('mockStory').classList.toggle('off', s.mock !== 'story');
     const low = t > 400; coachBox.style.top = low ? '110px' : 'auto'; coachBox.style.bottom = low ? 'auto' : '44px';
     coachDots.forEach((d, j) => d.classList.toggle('on', j === k));
-    $('coachNext').textContent = k === STEPS.length - 1 ? 'Start' : 'Next';
+    $('coachNext').textContent = k === STEPS.length - 1 ? T('start') : T('next');
     if (instant) requestAnimationFrame(() => { spot.style.transition = ''; });
   },
   end: () => go('permission')
@@ -2094,7 +2208,7 @@ let railYear = null, railHold = 0;
 function railEls(){ return [...$('art-' + version).querySelectorAll('[data-year]')]; }
 function showYear(y){
   if (y === railYear) return;
-  railYear = y; ychip.querySelector('b').textContent = y; ychip.querySelector('small').textContent = (NOW - y) + ' yrs ago';
+  railYear = y; ychip.querySelector('b').textContent = y; ychip.querySelector('small').textContent = T('yrsAgo', NOW - y);
   if (!reduced()) ychip.animate([{ opacity: .35 }, { opacity: 1 }], { duration: 240, easing: SOFT });
 }
 function buildRail(){
@@ -2129,13 +2243,13 @@ function speakFrom(k){
   sayIdx = k; const el = list[k]; if (el.tagName !== 'H1') el.classList.add('speaking');
   const top = el.getBoundingClientRect().top - reader.getBoundingClientRect().top + reader.scrollTop - 200;
   reader.scrollTo({ top: Math.max(0, top), behavior: reduced() ? 'auto' : 'smooth' });
-  const u = new SpeechSynthesisUtterance(el.innerText.replace(/\s+/g, ' ')); u.lang = 'en-US'; u.rate = 0.95;
+  const u = new SpeechSynthesisUtterance(el.innerText.replace(/\s+/g, ' ')); u.lang = /[\uac00-\ud7a3]/.test(el.innerText) ? 'ko-KR' : 'en-US'; u.rate = 0.95;
   u.onend = () => { if (speaking) speakFrom(k + 1); };
   speechSynthesis.speak(u);
 }
 function startVoice(){
-  if (!('speechSynthesis' in window)) { say("Voice isn't available in this browser."); return; }
-  speechSynthesis.cancel(); speaking = true; $('listenBtn').classList.add('on'); say('Reading aloud. Tap the headphones again to stop.'); speakFrom(0);
+  if (!('speechSynthesis' in window)) { say(T('noVoice')); return; }
+  speechSynthesis.cancel(); speaking = true; $('listenBtn').classList.add('on'); say(T('readingAloud')); speakFrom(0);
 }
 function stopVoice(){
   speaking = false; if ('speechSynthesis' in window) speechSynthesis.cancel();
@@ -2160,9 +2274,12 @@ document.querySelectorAll('[data-drag]').forEach(sheet => {
 let photo = false;
 function setKept(on, instant){
   const slot = $('keepSlot');
-  $('keepTitle').textContent = on ? 'Kept.' : 'Keep this story?';
-  $('keepSub').textContent = on ? (photo ? 'Saved with your photo.' : 'Saved to your Atlas.') : "It's saved to your Atlas as a stamp.";
+  $('keepTitle').textContent = on ? T('keptT') : T('keepQ');
+  $('keepSub').textContent = on ? T('progress', KEPT.count(), PLACES.length) : T('keepB');
+  $('keepToastT').textContent = photo ? T('savedPhoto') : T('savedAtlas');
   $('keepActs').style.opacity = on ? 0 : 1; $('keepActs').style.pointerEvents = on ? 'none' : '';
+  $('keepActs').style.visibility = on ? 'hidden' : '';
+  if (typeof EXTRA !== 'undefined') EXTRA.keepAfter(on);
   if (on) {
     slot.style.border = 'none';
     slot.innerHTML = '<div class="seal w2" style="--wear:.65;width:150px;height:150px;font-size:' + (STORY.ko().length > 2 ? 40 : 52) + 'px;transform:rotate(-4deg)"><div class="sk">' + STORY.ko().map(c => '<span>' + c + '</span>').join('') + '</div></div>';
@@ -2173,7 +2290,7 @@ function setKept(on, instant){
     $('keepToast').classList.remove('show'); photo = false; syncPhoto();
   }
 }
-function syncPhoto(){ $('photoBtn').querySelector('span').textContent = photo ? 'Photo added' : 'Add a photo'; }
+function syncPhoto(){ $('photoBtn').querySelector('span').textContent = photo ? T('photoAdded') : T('addPhoto'); }
 
 /* ---------- one click handler ---------- */
 document.addEventListener('click', e => {
@@ -2181,6 +2298,7 @@ document.addEventListener('click', e => {
   const r = e.target.closest('[data-rm]'); if (r) { const on = document.body.classList.toggle('rm'); r.textContent = 'Reduce motion: ' + (on ? 'on' : 'off'); return; }
   if (!phone.contains(e.target)) return;
   const sl = e.target.closest('[data-setlang]'); if (sl) { const l = sl.dataset.setlang; if (l === 'en' || l === 'ko') setLang(l); else say(T('otherLang')); return; }
+  const sr = e.target.closest('[data-search]'); if (sr) { if (typeof EXTRA !== 'undefined') EXTRA.searchFor(sr.dataset.search); return; }
   const lb = e.target.closest('[data-note="lang"], [data-lang]'); if (lb) { setLang(LANG === 'en' ? 'ko' : 'en'); return; }
   const pn = e.target.closest('[data-pin]'); if (pn && !pn.closest('.mock')) { const i = +pn.dataset.pin; if (cur && /^map/.test(cur.id)) LM.openCard(i); else { go('map', 'tab'); setTimeout(() => LM.openCard(i), reduced() ? 60 : 600); } return; }
   const v = e.target.closest('[data-ver]'); if (v) { setVersion(v.dataset.ver); if (cur && cur.id === 'story') { const a = $('art-' + version); reader.scrollTo({ top: a.offsetTop - 110, behavior: reduced() ? 'auto' : 'smooth' }); } return; }
@@ -2189,10 +2307,10 @@ document.addEventListener('click', e => {
   else if (t.dataset.go) go(t.dataset.go, t.dataset.tr);
   else if (t.dataset.note) say(NOTES[t.dataset.note]);
   else if (t.hasAttribute('data-soon')) say(NOTES.soon);
-  else if (t.dataset.act === 'read') { go('story'); if (LANG === 'ko') setTimeout(() => say(T('storyEnOnly')), 500); }
+  else if (t.dataset.act === 'read') go('story');
   else if (t.dataset.act === 'listen') { if (cur.id === 'story') { speaking ? stopVoice() : startVoice(); } else { go('story'); setTimeout(startVoice, reduced() ? 50 : 560); } }
-  else if (t.dataset.act === 'keep') { setKept(true, false); KEPT.add(STORY.cur()); }
-  else if (t.dataset.act === 'photo') { photo = !photo; syncPhoto(); say(photo ? 'Photo added. It will be saved with the story.' : 'Photo removed.'); }
+  else if (t.dataset.act === 'keep') { KEPT.add(STORY.cur()); setKept(true, false); }
+  else if (t.dataset.act === 'photo') { photo = !photo; syncPhoto(); say(photo ? T('photoSay') : T('photoGone')); }
 });
 document.addEventListener('keydown', e => {
   if (cur && cur.id === 'tutorial') { if (e.key === 'ArrowRight') coach.next(); if (e.key === 'ArrowLeft') coach.prev(); }
@@ -2241,7 +2359,9 @@ const LM = (function(){
   function build(){
     if (map || !window.L) return;
     map = L.map(el, { zoomControl: false, attributionControl: false, minZoom: 15.6, maxZoom: 18.5, zoomSnap: 0.25, zoomDelta: 0.5,
-      maxBounds: B_DET, maxBoundsViscosity: 1, inertia: true, wheelPxPerZoomLevel: 90 }).setView([37.5612, 126.9378], 15.75);
+      maxBounds: B_DET, maxBoundsViscosity: 1, inertia: true, wheelPxPerZoomLevel: 90 }).setView(ME, 17);
+    // open on you, a little above the middle so the pins around you sit clear of the nearby list (review 12/09)
+    map.panBy([0, 90], { animate: false });
     el.appendChild(credit);
     // tapping the map itself puts the nearby list and any place card away
     map.on('click', () => { if (host) host.querySelectorAll('.nb.open').forEach(n => n.classList.remove('open')); closeCard(); });
@@ -2256,11 +2376,41 @@ const LM = (function(){
     });
     const zc = () => { el.classList.toggle('near', map.getZoom() >= 17.25); el.classList.toggle('mid', map.getZoom() >= 16.6); };
     map.on('zoomend', zc); zc();
+    map.on('zoomend moveend', () => requestAnimationFrame(declutter));
+    setTimeout(declutter, 300);
     document.querySelectorAll('#map,#map-simple,#map-terrain').forEach(s => s.classList.add('live'));
   }
 
-  function pinHTML(p, i){ const num = String(i + 1).padStart(2, '0'); return '<div class="pin' + (p.kept ? ' kept' : '') + (p.open ? ' hot' : '') + '"></div><div class="plab glass-l"><i' + (p.kept ? ' style="background:var(--ink-red)"' : '') + '>' + num + '</i>' + (LANG === 'ko' ? nm(p) : p.n.toUpperCase()) + '</div>'; }
-  function refresh(){ markerEls.forEach((m, i) => { const e = m.getElement(); if (e) e.innerHTML = pinHTML(PLACES[i], i); }); if (cardFor >= 0 && card && card.classList.contains('show')) openCard(cardFor); }
+  function pinHTML(p, i){ const num = String(i + 1).padStart(2, '0'); return '<div class="pin' + (p.kept ? ' kept' : '') + (p.open ? ' hot' : '') + '"></div><div class="plab glass-l"><i' + (p.kept ? ' style="background:var(--ink-red)"' : '') + '>' + num + '</i>' + nm(p) + '</div>'; }
+  function refresh(){ markerEls.forEach((m, i) => { const e = m.getElement(); if (e) e.innerHTML = pinHTML(PLACES[i], i); }); if (cardFor >= 0 && card && card.classList.contains('show')) openCard(cardFor); requestAnimationFrame(declutter); }
+  // labels: flip to the left of the pin near the right edge; hide a label that would cover a more important one or the controls
+  function declutter(){
+    if (!map || !host || !host.classList.contains('on')) return;
+    const box = el.getBoundingClientRect(), k = box.width / 390 || 1, taken = [];
+    host.querySelectorAll('.arc-btn,.lm-loc,.lm-back').forEach(b => { const r = b.getBoundingClientRect(); if (r.width) taken.push([(r.left - box.left) / k, (r.top - box.top) / k, (r.right - box.left) / k, (r.bottom - box.top) / k]); });
+    const rank = i => { const e = markerEls[i] && markerEls[i].getElement(); if (!e) return 9; return e.classList.contains('sel') ? 0 : e.classList.contains('next') ? 1 : PLACES[i].story ? 2 : 3; };
+    const order = PLACES.map((p, i) => i).sort((a, b) => rank(a) - rank(b) || (PLACES[a].d || 0) - (PLACES[b].d || 0));
+    order.forEach(i => {
+      const e = markerEls[i] && markerEls[i].getElement(); if (!e) return; const lab = e.querySelector('.plab'); if (!lab) return;
+      lab.classList.remove('flip', 'hid');
+      if (getComputedStyle(lab).display === 'none') return;
+      let r = lab.getBoundingClientRect();
+      if ((r.right - box.left) / k > 382) { lab.classList.add('flip'); r = lab.getBoundingClientRect(); }
+      const x0 = (r.left - box.left) / k, y0 = (r.top - box.top) / k, x1 = (r.right - box.left) / k, y1 = (r.bottom - box.top) / k;
+      const hit = x0 < 4 || y0 < 108 || taken.some(t => x0 < t[2] + 4 && x1 > t[0] - 4 && y0 < t[3] + 3 && y1 > t[1] - 3);
+      if (hit && rank(i) > 0) { lab.classList.add('hid'); return; }
+      taken.push([x0, y0, x1, y1]);
+    });
+  }
+  function thumb(i){
+    const p = PLACES[i]; if (!p) return '';
+    const k = (p.ph || []).concat(p.xk || [])[0];
+    if (k && PH[k]) return PH[k].src ? '<img src="' + PH[k].src + '" alt="" loading="lazy" draggable="false">' : '<div class="bg ' + PH[k].cls + '"></div>';
+    const a = arcFor(p.n).concat((p.xph || []).map(id => ARCHIVE.find(x => x.id === id)).filter(Boolean))[0];
+    return a ? '<img src="' + ARC_IMG(a.id) + '" alt="" loading="lazy" draggable="false">' : '';
+  }
+  THUMB = i => thumb(i) || sealHTML(PLACES[i], 56);
+  function markNext(i){ markerEls.forEach((m, j) => { const e = m.getElement(); if (e) e.classList.toggle('next', j === i); }); requestAnimationFrame(declutter); }
   function setMode(m){
     mode = m; if (!map) return;
     const [src, b] = LAYERS[m];
@@ -2326,11 +2476,11 @@ const LM = (function(){
     host.appendChild(card);
     host.querySelectorAll('.nb.open').forEach(n => n.classList.remove('open'));
     card.classList.remove('show'); void card.offsetWidth; card.classList.add('show');
-    markerEls.forEach((m, k) => { const e = m.getElement(); if (e) e.classList.toggle('sel', k === i); });
+    markerEls.forEach((m, k) => { const e = m.getElement(); if (e) e.classList.toggle('sel', k === i); }); requestAnimationFrame(declutter);
     const pt = map.project([p.ll[1], p.ll[0]], Math.max(map.getZoom(), 17)).add([0, 190]);
     map.flyTo(map.unproject(pt, Math.max(map.getZoom(), 17)), Math.max(map.getZoom(), 17), { duration: reduced() ? 0 : .8 });
   }
-  function closeCard(){ if (card) card.classList.remove('show'); cardFor = -1; markerEls.forEach(m => { const e = m.getElement(); if (e) e.classList.remove('sel'); }); }
+  function closeCard(){ if (card) card.classList.remove('show'); cardFor = -1; markerEls.forEach(m => { const e = m.getElement(); if (e) e.classList.remove('sel'); }); requestAnimationFrame(declutter); }
 
   function attach(s){
     if (!/^map/.test(s.id)) return;
@@ -2342,10 +2492,10 @@ const LM = (function(){
     if (typeof ARC !== 'undefined') ARC.attach(s);
     if (card && cardFor >= 0 && card.parentNode !== s) s.appendChild(card);
     setMode(s.id === 'map-simple' ? 'simple' : s.id === 'map-terrain' ? 'terrain' : 'detailed');
-    requestAnimationFrame(() => map.invalidateSize({ pan: false }));
+    requestAnimationFrame(() => { map.invalidateSize({ pan: false }); declutter(); });
   }
   const photos = i => ((PLACES[i] || {}).ph || []).map(k => PH[k]).filter(x => x && !x.kh && x.id).map(x => ({ t: x.t, d: x.d, u: ARCH + x.id }));
-  return { attach, openCard, closeCard, setMode, refresh, showRoute, photos, map: () => map };
+  return { attach, openCard, closeCard, setMode, refresh, showRoute, photos, thumb, markNext, declutter, ME, map: () => map };
 })();
 
 /* ---------- tab bar: Map · Atlas · Notes (beta) ---------- */
@@ -2367,7 +2517,7 @@ const ERA = (function(){
       t: ['1942 · Keijo transport plan', '1942 · 경성교통계획도'],
       b: ['Drawn after Sinchon became part of the city in 1936. Planned tram and subway lines, in colour, reach west toward Sinchon.', '1936년 신촌이 경성부에 편입된 뒤 그려진 지도입니다. 색으로 표시된 계획 전차·지하철 노선이 신촌 쪽으로 뻗어 있습니다.'],
       c: 'Seoul Historical Archive · H-TRNS-67529-785 · KOGL Type 1' },
-    '1927': { img: 'era-1927.jpg', w: 952, h: 927, mk: [114, 658], mlab: ['Sinchon station, at the map\'s edge', '신촌역, 지도 가장자리'],
+    '1927': { img: 'era-1927.jpg', w: 952, h: 927, mk: [114, 658], mlab: ['Sinchon station', '신촌역'], at: 4,
       t: ['1927 · Map of Keijo', '1927 · 경성부관내도'],
       b: ['Sinchon is at the very edge: in 1927 it lay outside the city, in Yeonhui-myeon, Goyang County (延禧面 · 高陽郡). The dotted Gyeongui line runs west to Sinchon station.', '1927년의 신촌은 경성부 밖, 고양군 연희면(延禧面 · 高陽郡)에 속해 지도 가장자리에 겨우 걸쳐 있습니다. 점선으로 그린 경의선이 서쪽 신촌역으로 이어집니다.'],
       c: 'Seoul Historical Archive · H-TRNS-67478-785 · KOGL Type 1' },
@@ -2381,7 +2531,14 @@ const ERA = (function(){
       c: 'Map: Seoul Historical Archive · srd-415198 (1861)' }
   };
   const ORDER = ['now', '1942', '1927', '1861', '1420s'];
-  let era = 'now', host = null, vmap = null, overlay = null, mk = null;
+  let era = 'now', host = null, vmap = null, overlay = null, mk = null, fade = 0;
+  // 0 = the old map, 100 = today's map underneath; today's map is centred on the same spot. Old maps are not to scale, so the match is approximate.
+  function setFade(v){
+    const was = fade; fade = v;
+    vm.style.opacity = String(1 - v / 100); view.classList.toggle('fading', v > 0);
+    if (v > 0 && was === 0) { const m = LM.map(); const E = ERAS[era]; if (m) { const p = E.at != null ? PLACES[E.at] : null; m.setView(p ? [p.ll[1], p.ll[0]] : LM.ME, 15.9, { animate: false }); m.panBy([0, 110], { animate: false }); } }
+    if (typeof EXTRA !== 'undefined') EXTRA.tipDone('fade');
+  }
   const btn = document.createElement('button'); btn.className = 'chip glass-l tap era-btn';
   const strip = document.createElement('div'); strip.className = 'era-strip glass-l';
   const view = document.createElement('div'); view.className = 'era-view';
@@ -2402,12 +2559,18 @@ const ERA = (function(){
   }
   function fillCard(){
     const E = ERAS[era], i = LANG === 'ko' ? 1 : 0;
-    card.innerHTML = '<span class="t-cap" style="color:var(--ink2)">' + T('era') + '</span><h2 class="t-l">' + E.t[i] + '</h2><p>' + E.b[i] + '</p><small>' + E.c + '</small><button class="btn text tap era-back">' + T('backToday') + '</button>';
+    card.innerHTML = '<span class="t-cap" style="color:var(--ink2)">' + T('era') + '</span><h2 class="t-l">' + E.t[i] + '</h2><p>' + E.b[i] + '</p><small>' + E.c + '</small>' +
+      '<label class="era-fade"><span>' + (era === '1420s' ? '1861' : era) + '</span><input type="range" min="0" max="100" value="' + fade + '" aria-label="' + T('fadeLbl') + '"><span>' + T('today') + '</span></label>' +
+      '<p class="era-fhint">' + T('fadeHint') + '</p><button class="btn text tap era-back">' + T('backToday') + '</button>';
     card.querySelector('.era-back').onclick = e => { e.stopPropagation(); set('now'); };
+    const rg = card.querySelector('.era-fade input');
+    ['pointerdown', 'touchstart', 'mousedown'].forEach(ev => rg.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+    rg.addEventListener('input', () => setFade(+rg.value));
     if (mk) mk.setIcon(L.divIcon({ className: 'era-mk', html: '<div class="pin hot"></div><div class="plab glass-l">' + E.mlab[i] + '</div>', iconSize: [0, 0] }));
   }
   function set(k){
-    era = k; refresh();
+    era = k; fade = 0; vm.style.opacity = ''; view.classList.remove('fading'); refresh();
+    if (typeof EXTRA !== 'undefined') EXTRA.tipDone('years');
     if (!host) return;
     if (k === 'now') { view.classList.remove('on'); host.classList.remove('era-on'); return; }
     view.classList.add('on'); host.classList.add('era-on');
@@ -2538,7 +2701,7 @@ const KEPT = (function(){
     // empty slots: the closest places not kept yet; tap one to see it on the map
     const fill = ks.length ? (3 - ks.length % 3) % 3 : 3;
     const next = PLACES.map((p, i) => i).filter(i => !has(i)).sort((a, b) => (PLACES[a].d || 0) - (PLACES[b].d || 0)).slice(0, fill)
-      .map(i => { const p = PLACES[i]; return '<div class="st tap" data-pin="' + i + '"><div class="eslot">' + String(i + 1).padStart(2, '0') + '</div><span class="t-cap dim">' + esc(name(p)) + '<span class="yr">' + esc(T('mw', p.w || 1)) + '</span></span></div>'; }).join('');
+      .map(i => { const p = PLACES[i]; return '<div class="st tap" data-pin="' + i + '"><div class="gslot">' + sealHTML(p, 76) + '</div><span class="t-cap dim">' + esc(name(p)) + '<span class="yr">' + esc(T('mw', p.w || 1)) + '</span></span></div>'; }).join('');
     const hint = '<p class="st-hint">' + esc(ks.length ? T('stampHint') : T('atlasEmpty')) + '</p>';
     grid.innerHTML = ks.length ? stamps + next + hint : hint + next;
   }
@@ -2553,7 +2716,7 @@ const KEPT = (function(){
   }
   function refresh(){ sync(); renderKept(); renderSeen(); }
   function changed(){
-    refresh();
+    refresh(); if (typeof EXTRA !== 'undefined') EXTRA.refresh();
     document.querySelectorAll('[data-nb]').forEach(nb => { const on = nb.querySelector('[data-cat].on'), list = nb.querySelector('.nb-list'); if (list) list.innerHTML = rowsHTML(on ? on.dataset.cat : 'All'); });
     if (typeof LM !== 'undefined' && LM.refresh) LM.refresh();
   }
@@ -2565,7 +2728,7 @@ const KEPT = (function(){
     const r = e.target.closest('[data-seen]'); if (r) { e.stopPropagation(); STORY.load(+r.dataset.seen); go('story'); }
   });
   sync();
-  return { has, add, read, refresh };
+  return { has, add, read, refresh, count: () => kept.length, recent: () => seen.map(k => idx(k.n)).filter(i => i >= 0) };
 })();
 
 /* ---------- Atlas: kept stamps turn over; the back holds the visitor's photo and note ---------- */
@@ -2844,27 +3007,41 @@ const STORY = (function(){
     if (!st) { // the Yun Dong-ju stone keeps its own screens
       sum.innerHTML = orig.sum + more(p); det.innerHTML = orig.det + more(p);
       Object.keys(ids).forEach(k => { const e = $q(ids[k]); if (!e) return; if (k.endsWith('Bg')) { e.className = orig[k]; e.style.backgroundImage = ''; } else e.textContent = orig[k]; });
-      segs.forEach((s, j) => s.textContent = orig.seg[j]);
+      nDet = 5; labels();
       setVersion('summary', true); return;
     }
     const ko = p.kn || p.ko.join('');
-    $q(ids.pCap).textContent = 'No. ' + num + ' · ' + fmtD(p.d || 0) + ' · ' + (p.w || 1) + ' min walk';
     $q(ids.pH).textContent = p.n; $q(ids.pKo).textContent = ko;
-    $q(ids.sCap).textContent = 'No. ' + num + ' · ' + st.cap; $q(ids.sH).textContent = p.n; $q(ids.sKo).textContent = ko;
+    $q(ids.sH).textContent = p.n; $q(ids.sKo).textContent = ko;
     [ids.pBg, ids.sBg, ids.kBg].forEach(s => setBg($q(s), st.hero));
     const ph = st.ph.slice();
     sum.innerHTML = st.s.map((t, j) => '<p data-say>' + esc(t) + '</p>' + (j === 0 && ph[0] ? panel(ph[0]) : '')).join('');
     det.innerHTML = st.d.map((sec, j) => '<h3 data-say>' + esc(sec.h) + '</h3>' + sec.p.map(t => '<p data-say>' + esc(t) + '</p>').join('') + (ph[j] ? panel(ph[j]) : '')).join('');
-    const nD = Math.max(2, Math.ceil(words(st.d.flatMap(x => x.p)) / 130));
-    segs.forEach(s => { s.textContent = s.dataset.ver === 'summary' ? 'Summary · 1 min' : 'Detailed · ' + nD + ' min'; });
+    nDet = Math.max(2, Math.ceil(words(st.d.flatMap(x => x.p)) / 130));
     // year rail: tag each paragraph with the first year it mentions (or the one before), so the rail works for every story, not only the demo
     sum.insertAdjacentHTML('beforeend', more(p)); det.insertAdjacentHTML('beforeend', more(p));
     [sum, det].forEach(a => { let y = p.y || null; a.querySelectorAll('[data-say]').forEach(el => { const m = el.textContent.match(/\b(1[5-9]\d\d|20[0-2]\d)\b/); if (m) y = +m[1]; if (y) el.dataset.year = y; }); });
     [sum, det].forEach(a => a.querySelectorAll('.arcp').forEach(el => el.onclick = e => { e.stopPropagation(); if (typeof ARC !== 'undefined') { const s = $q('#story'); ARC.viewIn(s, el.dataset.arc); } }));
+    labels();
     yticks.innerHTML = ''; setVersion('summary', true);
     const r = $q('#reader'); if (r) r.scrollTop = 0;
   }
-  return { load, cur: () => cur, ko: () => (PLACES[cur] || PLACES[1]).ko };
+  let nDet = 5;
+  // titles, captions, reading times and the Korean-language note; runs on load and whenever the language changes
+  function labels(){
+    const p = PLACES[cur]; if (!p) return;
+    const st = STORIES[p.n], num = String(cur + 1).padStart(2, '0'), ko = LANG === 'ko';
+    const other = ko ? p.n : (p.kn || p.ko.join(''));
+    $q(ids.pCap).textContent = 'No. ' + num + ' · ' + fmtD(p.d || 0) + ' · ' + T('mw', p.w || 1);
+    $q(ids.pH).textContent = nm(p); $q(ids.pKo).textContent = other;
+    $q(ids.sCap).textContent = 'No. ' + num + ' · ' + (ko ? catT(p.cat) + ' · ' + yrT(p) : (st ? st.cap : 'Pinson Hall, Yonsei'));
+    $q(ids.sH).textContent = nm(p); $q(ids.sKo).textContent = other;
+    document.querySelectorAll('#placeSeg span, #storySeg span').forEach(s => { s.textContent = s.dataset.ver === 'summary' ? T('sumSeg') : T('detSeg', nDet); });
+    document.querySelectorAll('#story .art').forEach(a => { let n = a.querySelector('.en-only'); if (!n) { n = document.createElement('p'); n.className = 'en-only'; a.insertBefore(n, a.firstChild); } n.textContent = T('storyEnOnly'); });
+    document.querySelectorAll('#story .look-chip').forEach(c => { const t = [...c.childNodes].filter(x => x.nodeType === 3).pop(); if (t) t.textContent = T('lookHere'); });
+    document.querySelectorAll('#story .more > .t-cap').forEach(c => c.textContent = T('moreH'));
+  }
+  return { load, labels, cur: () => cur, ko: () => (PLACES[cur] || PLACES[1]).ko };
 })();
 /* ---------- R1: directions inside the story ---------- */
 // testers kept switching to Naver Map to find the building, then lost their place in the story
@@ -2901,6 +3078,174 @@ const WAY = (function(){
     },
     refresh(){ if (cur && cur.id === 'story') fill(); }
   };
+})();
+/* ---------- 12/09 review: search, nearest story, one-time tips, keep progress, stamp outlines, every label in Korean ---------- */
+Object.assign(I18N.en, {
+  soon: 'Soon', start: 'Start', orSwipe: 'or swipe', next: 'Next', skip: 'Skip',
+  cT1: 'The map', cB1: 'Each pin is a place with a story. Tap a pin, or the nearest story at the bottom, to open it.',
+  cT2: 'Reading', cB2: 'Read the 1-minute summary or the detailed version. The headphones read it aloud while you look around.',
+  cT3: 'Atlas', cB3: 'Keep a story and its stamp lands in your Atlas. The older the history, the more worn the stamp.',
+  permT: 'Allow location?', permB: 'Used only to show stories near you.', allow: 'Allow', notNow: 'Not now',
+  searchPh: 'Places, years, topics', readBtn: 'Read', endT: 'End of the story', endQ: 'Keep it in your Atlas?', keepStory: 'Keep this story', backMap: 'Back to the map',
+  term: 'Term', t1h: 'Yonhi College', t1k: '연희전문학교', t1b: 'The old name of Yonsei University. It was founded in 1915 by the American missionary Horace G. Underwood, called Yonhi College from 1917, and joined Severance Medical College to become Yonsei in 1957.',
+  t2h: 'Japanese colonial rule', t2k: '일제강점기', t2b: 'Japan ruled Korea from 1910 to 1945. In the later years, schools were made to teach in Japanese and Korean was pushed out of public life.',
+  keepBtn: 'Keep', view: 'View', seen: 'Seen', emptyAtlasT: 'Nothing kept yet', emptyAtlasB: 'Finish a story and keep it as a stamp.', findStory: 'Find a story',
+  offline: 'Offline. Kept stories still open.', retry: 'Retry', looking: 'Looking within 800 m', finding: 'Finding stories…',
+  locOffT: 'Location is off', locOffB: 'It\'s only used to show stories nearby.', locOn: 'Turn on location', pickPlace: 'Pick a place on the map',
+  noStoryT: 'No stories here yet', noStoryB: 'The nearest is Yonsei Main Gate, 1.2 km away.', showIt: 'Show it',
+  readingAloud: 'Reading aloud. Tap the headphones again to stop.', noVoice: 'Voice isn\'t available in this browser.',
+  keptT: 'Kept.', keepQ: 'Keep this story?', keepB: 'Its stamp goes into your Atlas.', progress: (n, t) => n + ' of ' + t + ' stories kept',
+  savedPhoto: 'Saved with your photo', savedAtlas: 'Saved to your Atlas', photoAdded: 'Photo added', photoSay: 'Photo added. It will be saved with the story.', photoGone: 'Photo removed.',
+  fadeLbl: 'Fade to today\'s map', fadeHint: 'Slide to fade into today\'s map. Old maps aren\'t to scale, so the match is rough.',
+  sumSeg: 'Summary · 1 min', detSeg: n => 'Detailed · ' + n + ' min', lookHere: 'Look here', nextNear: 'Next nearby', nearestStory: 'Nearest story', readNow: 'Read',
+  tip_years: 'New: tap a year to see Sinchon on an old map.', tip_list: 'Drag the list up to see all 21 stories, closest first.',
+  tip_rail: 'This rail shows the year you\'re reading about. Tap a dot to jump there.', gotIt: 'Got it',
+  sTopics: 'Topics', sNearest: 'Nearest', sRecent: 'Recently read', sNone: q => 'Nothing matches "' + q + '". Try a year or a topic:'
+});
+Object.assign(I18N.ko, {
+  soon: '준비 중', start: '시작하기', orSwipe: '또는 옆으로 밀기', next: '다음', skip: '건너뛰기',
+  cT1: '지도', cB1: '핀마다 이야기가 있는 장소예요. 핀이나 아래의 가장 가까운 이야기를 눌러 열어 보세요.',
+  cT2: '읽기', cB2: '1분 요약이나 자세한 버전으로 읽어요. 헤드폰을 누르면 주변을 둘러보는 동안 소리 내어 읽어 줘요.',
+  cT3: '아틀라스', cB3: '이야기를 보관하면 도장이 아틀라스에 찍혀요. 오래된 역사일수록 도장이 더 닳아 있어요.',
+  permT: '위치를 허용할까요?', permB: '주변 이야기를 보여 줄 때만 사용해요.', allow: '허용', notNow: '나중에',
+  searchPh: '장소, 연도, 주제', readBtn: '읽기', endT: '이야기 끝', endQ: '아틀라스에 보관할까요?', keepStory: '이 이야기 보관하기', backMap: '지도로 돌아가기',
+  term: '용어', t1h: '연희전문학교', t1k: 'Yonhi College', t1b: '연세대학교의 옛 이름입니다. 1915년 미국 선교사 호러스 G. 언더우드가 세웠고, 1917년부터 연희전문학교라 불렸으며, 1957년 세브란스의과대학과 합쳐 연세대학교가 되었습니다.',
+  t2h: '일제강점기', t2k: 'Japanese colonial rule', t2b: '1910년부터 1945년까지 일본이 한국을 지배한 시기입니다. 후반에는 학교에서 일본어로 가르치게 했고, 한국어는 공적인 자리에서 밀려났습니다.',
+  keepBtn: '보관하기', view: '보기', seen: '읽은 이야기', emptyAtlasT: '아직 보관한 이야기가 없어요', emptyAtlasB: '이야기를 끝까지 읽고 도장으로 보관해 보세요.', findStory: '이야기 찾기',
+  offline: '오프라인이에요. 보관한 이야기는 계속 열 수 있어요.', retry: '다시 시도', looking: '800 m 안에서 찾는 중', finding: '이야기를 찾고 있어요…',
+  locOffT: '위치가 꺼져 있어요', locOffB: '주변 이야기를 보여 줄 때만 사용해요.', locOn: '위치 켜기', pickPlace: '지도에서 장소 고르기',
+  noStoryT: '이 근처에는 아직 이야기가 없어요', noStoryB: '가장 가까운 곳은 1.2 km 떨어진 연세대 정문이에요.', showIt: '보여 주기',
+  readingAloud: '소리 내어 읽고 있어요. 멈추려면 헤드폰을 다시 누르세요.', noVoice: '이 브라우저에서는 음성 읽기를 쓸 수 없어요.',
+  keptT: '보관했어요.', keepQ: '이 이야기를 보관할까요?', keepB: '도장이 아틀라스에 찍혀요.', progress: (n, t) => t + '개 이야기 중 ' + n + '개 보관',
+  savedPhoto: '사진과 함께 저장했어요', savedAtlas: '아틀라스에 저장했어요', photoAdded: '사진 추가됨', photoSay: '사진을 추가했어요. 이야기와 함께 저장돼요.', photoGone: '사진을 뺐어요.',
+  fadeLbl: '오늘 지도로 바꾸기', fadeHint: '밀어서 오늘 지도와 겹쳐 보세요. 옛 지도는 축척이 정확하지 않아 대략 맞춘 것이에요.',
+  sumSeg: '요약 · 1분', detSeg: n => '자세히 · ' + n + '분', lookHere: '여기를 보세요', nextNear: '다음 가까운 곳', nearestStory: '가장 가까운 이야기', readNow: '읽기',
+  tip_years: '새 기능: 연도를 누르면 옛 지도 속 신촌을 볼 수 있어요.', tip_list: '목록을 위로 끌면 21개 이야기를 가까운 순으로 모두 볼 수 있어요.',
+  tip_rail: '오른쪽 막대는 지금 읽는 부분의 연도를 보여 줘요. 점을 누르면 그 부분으로 가요.', gotIt: '알겠어요',
+  sTopics: '주제', sNearest: '가까운 곳', sRecent: '최근 읽은 이야기', sNone: q => '"' + q + '"에 맞는 곳이 없어요. 연도나 주제로 찾아보세요:'
+});
+const EXTRA = (function(){
+  const esc = x => String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
+  const byDist = (a, b) => (PLACES[a].d || 0) - (PLACES[b].d || 0);
+  const all = () => PLACES.map((p, i) => i);
+  // straight-line metres between two [lng, lat] points
+  function metres(a, b){ const R = 6371000, r = Math.PI / 180, dl = (b[1] - a[1]) * r, dn = (b[0] - a[0]) * r; const h = Math.sin(dl / 2) ** 2 + Math.cos(a[1] * r) * Math.cos(b[1] * r) * Math.sin(dn / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+
+  /* one-time tips: shown the first time a feature is on screen, never again once dismissed or used */
+  const TIPKEY = 'ps-tips-v1'; let tips = {};
+  try { tips = JSON.parse(localStorage.getItem(TIPKEY) || '{}') || {}; } catch (e) { tips = {}; }
+  const tip = document.createElement('div'); tip.className = 'tip'; tip.setAttribute('role', 'status');
+  let tipNow = null, tipT = null, railWatch = null;
+  function tipDone(k){ if (!tips[k]) { tips[k] = 1; try { localStorage.setItem(TIPKEY, JSON.stringify(tips)); } catch (e) {} } if (tipNow === k) hideTip(); }
+  function hideTip(){ tip.classList.remove('show'); tipNow = null; }
+  function showTip(k, scr, pos){
+    if (tips[k] || tipNow || !scr.classList.contains('on')) return;
+    tipNow = k; tip.dataset.k = k; tip.dataset.arrow = pos.arrow || '';
+    tip.innerHTML = '<p>' + esc(T('tip_' + k)) + '</p><button class="tap" data-tipok>' + esc(T('gotIt')) + '</button>';
+    ['left', 'right', 'top', 'bottom'].forEach(s => { tip.style[s] = pos[s] != null ? pos[s] + 'px' : 'auto'; });
+    if (pos.ax != null) tip.style.setProperty('--ax', pos.ax + 'px');
+    scr.appendChild(tip); void tip.offsetWidth; tip.classList.add('show');
+  }
+  tip.addEventListener('click', e => { e.stopPropagation(); if (e.target.closest('[data-tipok]')) tipDone(tipNow); });
+
+  /* nearest story: a card at the bottom of the map, and its pin turns blue */
+  function nextIdx(){ return all().filter(i => !KEPT.has(i)).sort(byDist)[0]; }
+  function renderNext(){
+    const i = nextIdx();
+    document.querySelectorAll('[data-nb] .nb-next').forEach(box => {
+      if (i == null) { box.innerHTML = ''; return; }
+      const p = PLACES[i];
+      box.innerHTML = '<div class="nx tap" data-pin="' + i + '"><div class="nx-th">' + THUMB(i) + '</div><div class="nx-t"><span class="t-cap">' + esc(T('nearestStory')) + '</span><b>' + esc(nm(p)) + '</b><small>' + esc(fmtD(p.d || 0) + ' · ' + T('mw', p.w || 1)) + '</small></div>' +
+        '<button class="btn acc tap nx-go" data-readnow="' + i + '">' + esc(T('readNow')) + '</button></div>';
+    });
+    if (i != null && LM.markNext) LM.markNext(i);
+  }
+  document.querySelectorAll('[data-nb] .nb-next').forEach(box => box.addEventListener('click', e => {
+    if (box.closest('.mock')) { e.stopPropagation(); return; }
+    const b = e.target.closest('[data-readnow]'); if (!b) return;
+    e.stopPropagation(); STORY.load(+b.dataset.readnow); go('story');
+  }));
+  function refreshLists(){ document.querySelectorAll('[data-nb]').forEach(nb => { const on = nb.querySelector('[data-cat].on'), list = nb.querySelector('.nb-list'); if (list) list.innerHTML = rowsHTML(on ? on.dataset.cat : 'All'); }); }
+
+  /* search: nearest and recently read before you type; matches names in both languages, topics, years and story text */
+  const sq = $('sq'), sbody = $('sbody');
+  const norm = x => String(x || '').toLowerCase();
+  function sRow(i){ const p = PLACES[i]; return '<div class="srow tap" data-pin="' + i + '"><div class="s-th">' + THUMB(i) + '</div><div class="s-t"><b>' + esc(nm(p)) + '</b><small>' + esc(catT(p.cat) + ' · ' + yrT(p)) + '</small></div><span class="s-d">' + fmtD(p.d || 0) + '</span></div>'; }
+  const sec = (h, list) => '<div class="s-sec"><span class="t-cap">' + esc(h) + '</span><div class="s-list glass-d">' + list.map(sRow).join('') + '</div></div>';
+  const chips = vals => '<div class="s-chips">' + vals.map(v => '<button class="chip glass-d tap" data-search="' + esc(v) + '">' + esc(I18N[LANG].cats[v] || v) + '</button>').join('') + '</div>';
+  function renderSearch(){
+    if (!sq || !sbody) return;
+    const q = norm(sq.value).trim();
+    if (!q) {
+      const rec = KEPT.recent().slice(0, 3);
+      sbody.innerHTML = '<div class="s-sec"><span class="t-cap">' + esc(T('sTopics')) + '</span>' + chips(CATS.slice(1)) + '</div>' + sec(T('sNearest'), all().sort(byDist).slice(0, 3)) + (rec.length ? sec(T('sRecent'), rec) : '');
+      return;
+    }
+    const hits = all().map(i => {
+      const p = PLACES[i];
+      const name = norm(p.n + ' ' + (p.kn || '') + ' ' + p.ko.join(''));
+      const meta = norm([p.cat, I18N.en.cats[p.cat], I18N.ko.cats[p.cat], p.yr, p.yrk, p.y].join(' '));
+      const body = norm((p.txt || '') + ' ' + (p.tk || ''));
+      return [i, name.includes(q) ? 3 : meta.includes(q) ? 2 : body.includes(q) ? 1 : 0];
+    }).filter(x => x[1]).sort((a, b) => b[1] - a[1] || byDist(a[0], b[0]));
+    sbody.innerHTML = hits.length ? '<div class="s-list glass-d">' + hits.map(x => sRow(x[0])).join('') + '</div>'
+      : '<div class="s-none glass-d"><p>' + esc(T('sNone', sq.value.trim())) + '</p>' + chips(['1987', '1920', 'Literature', 'Democracy']) + '</div>';
+  }
+  if (sq) {
+    sq.addEventListener('input', renderSearch);
+    sq.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const f = sbody.querySelector('[data-pin]'); if (f) f.click(); } });
+  }
+  function searchFor(v){ if (!sq) return; sq.value = I18N[LANG].cats[v] || v; renderSearch(); }
+
+  /* keep: how many are kept, and the closest place you haven't kept yet */
+  function keepAfter(on){
+    const box = $('keepAfter'); if (!box) return;
+    box.classList.toggle('on', !!on); if (!on) return;
+    $('keepBar').style.width = (KEPT.count() / PLACES.length * 100) + '%';
+    const i = STORY.cur(), p = PLACES[i], btn = $('keepNext');
+    const cand = all().filter(j => j !== i && !KEPT.has(j)).sort((a, b) => metres(p.ll, PLACES[a].ll) - metres(p.ll, PLACES[b].ll));
+    if (!cand.length) { btn.style.display = 'none'; return; }
+    const j = cand[0], m = Math.max(1, Math.round(metres(p.ll, PLACES[j].ll) * 1.3 / 75));
+    btn.style.display = ''; btn.dataset.pin = j;
+    btn.innerHTML = '<span><small>' + esc(T('nextNear')) + '</small><b>' + esc(nm(PLACES[j])) + '</b></span><em>' + esc(T('mw', m)) + ' →</em>';
+  }
+
+  /* empty-Atlas and offline state screens: faint outlines of the stamps still to collect */
+  function ghosts(){
+    const blank = i => sealHTML(Object.assign({}, PLACES[i], { kept: false }), 76);
+    document.querySelectorAll('[data-ghosts]').forEach(g => {
+      g.innerHTML = all().sort(byDist).slice(0, +g.dataset.ghosts).map(i => '<div class="st"><div class="gslot">' + blank(i) + '</div><span class="t-cap dim">' + esc(nm(PLACES[i])) + '<span class="yr">' + esc(T('mw', PLACES[i].w || 1)) + '</span></span></div>').join('');
+    });
+    document.querySelectorAll('[data-ghost]').forEach(st => { const old = st.querySelector('.gslot'); if (old) old.remove(); st.insertAdjacentHTML('afterbegin', '<div class="gslot">' + blank(+st.dataset.ghost) + '</div>'); });
+  }
+
+  function refresh(){
+    renderNext(); ghosts();
+    if (cur && cur.id === 'search') renderSearch();
+    if (tipNow) { const p = tip.querySelector('p'), b = tip.querySelector('button'); if (p) p.textContent = T('tip_' + tipNow); if (b) b.textContent = T('gotIt'); }
+  }
+  function onShow(s){
+    hideTip(); clearTimeout(tipT); clearInterval(railWatch);
+    if (s.id === 'map') {
+      tipT = setTimeout(() => {
+        if (s.querySelector('.acard.show')) return;
+        if (!tips.years) showTip('years', s, { left: 64, top: 114, arrow: 'up', ax: 60 });
+        else if (!tips.list && !s.querySelector('.nb.open, .acard.show') && !s.classList.contains('era-on')) showTip('list', s, { left: 16, bottom: 300, arrow: 'down', ax: 170 });
+      }, 1400);
+    }
+    if (s.id === 'search') { renderSearch(); setTimeout(() => { if (cur === s && sq && matchMedia('(pointer:fine)').matches) sq.focus(); }, 560); }
+    if (s.id === 'story' && !tips.rail) {
+      railWatch = setInterval(() => {
+        if (cur !== s) { clearInterval(railWatch); return; }
+        const r = s.querySelector('.yrail.on .ychip'); if (!r) return;
+        clearInterval(railWatch);
+        const top = Math.max(120, Math.min(600, r.getBoundingClientRect().top - phone.getBoundingClientRect().top - 20));
+        showTip('rail', s, { right: 78, top: top / (phone.getBoundingClientRect().width / 390 || 1), arrow: 'right', ax: 18 });
+      }, 400);
+    }
+  }
+  refreshLists(); renderNext(); ghosts();
+  return { refresh, onShow, tipDone, keepAfter, searchFor };
 })();
 /* ---------- start ---------- */window.PS = { go, back, jump, say, coach, stack: () => stack.map(s => s.id), cur: () => cur && cur.id, version: () => version, speaking: () => speaking };
 applyLang();
