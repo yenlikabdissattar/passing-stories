@@ -1383,7 +1383,6 @@ html[lang=ko] .t-xl,html[lang=ko] .t-l{word-break:keep-all;letter-spacing:0}
 .tip[data-arrow=right]::before{right:-6px;top:var(--ax,18px)}
 .tip[data-arrow=""]::before{display:none}
 /* ---------- 12/09 c: archive record pins, account screen, three tabs ---------- */
-.tabbar{left:66px;width:258px}
 /* archive records: small squares (stories are round pins); photos appear when you zoom in */
 .rmk{cursor:pointer}
 .rpin{position:absolute;left:-6px;top:-6px;width:12px;height:12px;border-radius:3px;background:#5E7078;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25);overflow:hidden;transition:width 240ms var(--soft),height 240ms var(--soft),left 240ms var(--soft),top 240ms var(--soft)}
@@ -1398,7 +1397,12 @@ html[lang=ko] .t-xl,html[lang=ko] .t-l{word-break:keep-all;letter-spacing:0}
 .abig i{font:400 18px/1 var(--ui);letter-spacing:0;margin-left:6px}
 .kprog{display:none}
 /* account */
-.acc-wrap{position:absolute;left:0;right:0;top:0;bottom:0;z-index:5;overflow-y:auto;padding:66px 20px 120px;scrollbar-width:none}
+.acc-wrap{position:absolute;left:0;right:0;top:0;bottom:0;z-index:5;overflow-y:auto;padding:116px 20px 60px;scrollbar-width:none}
+.acc-back{position:absolute;left:16px;top:58px;z-index:6;color:var(--ink)}
+/* account button in the Atlas corner: your initial when signed in */
+.acc-btn{position:absolute;right:16px;top:58px;z-index:7;color:var(--ink);font:600 18px/1 var(--ui);overflow:hidden}
+.acc-btn.in{background:var(--accent);color:#fff;border-color:transparent}
+.ahead{right:72px}
 .acc-wrap::-webkit-scrollbar{display:none}
 .acc-wrap>.t-xl{margin:0 4px 20px}
 .acc-card{border-radius:28px;padding:22px 20px 12px}
@@ -1472,7 +1476,7 @@ html[lang=ko] .t-xl,html[lang=ko] .t-l{word-break:keep-all;letter-spacing:0}
   <button data-jump="kept">13 Kept</button>
   <button data-jump="atlas">14 Atlas · Kept</button>
   <button data-jump="seen">15 Atlas · Seen</button>
-  <button data-jump="account">16 Account (sign in)</button>
+  <button data-jump="account">16 Account (from the Atlas corner)</button>
 
   <div class="grp">States</div>
   <button data-jump="s-loading">S1 Loading</button>
@@ -1785,7 +1789,7 @@ html[lang=ko] .t-xl,html[lang=ko] .t-l{word-break:keep-all;letter-spacing:0}
 <section class="scr" id="account" data-tone="light">
   <div class="bg im-underwood soft"></div><div class="veil-w"></div>
   <div class="acc-wrap" id="accWrap"></div>
-  <div class="tabbar glass-l"></div>
+  <button class="circ glass-l tap acc-back" data-back="1" aria-label="Back"><svg class="i" viewBox="0 0 24 24"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>
 </section>
 <!-- S1 Loading -->
 <section class="scr" id="s-loading" data-tone="light">
@@ -2247,7 +2251,7 @@ document.querySelectorAll('[data-nb]').forEach(nb => {
 const STEPS = [
   { mock: 'map', r: [22, 178, 200, 82, 20] },
   { mock: 'story', r: [58, 48, 268, 54, 27] },
-  { mock: 'map', r: [150, 750, 90, 68, 30] }
+  { mock: 'map', r: [192, 750, 100, 68, 30] }
 ];
 const spot = $('spot'), coachBox = $('coach'), coachDots = [...$('coachDots').children];
 const coach = Pager($('tutorial'), $('coachTrack'), STEPS.length, {
@@ -2617,8 +2621,8 @@ const TAB_ICONS = {
 };
 document.querySelectorAll('.tabbar').forEach(tb => {
   const s = tb.closest('.scr'), id = s ? s.id : '';
-  const cur = /atlas|seen/.test(id) || id === 's-offline' ? 'atlas' : id === 'account' ? 'account' : id === 'notes' ? 'notes' : 'map';
-  tb.innerHTML = ['map', 'atlas', 'account'].map(k => '<span class="' + (k === cur ? 'on' : '') + '"' + (k === cur ? '' : ' data-go="' + k + '" data-tr="tab"') + '>' + TAB_ICONS[k] + '<b data-i18n="' + k + '">' + T(k) + '</b>' + (k === 'notes' ? '<i class="beta-dot">β</i>' : '') + '</span>').join('');
+  const cur = /atlas|seen/.test(id) || id === 's-offline' || id === 'account' ? 'atlas' : id === 'notes' ? 'notes' : 'map';
+  tb.innerHTML = ['map', 'atlas'].map(k => '<span class="' + (k === cur ? 'on' : '') + '"' + (k === cur ? '' : ' data-go="' + k + '" data-tr="tab"') + '>' + TAB_ICONS[k] + '<b data-i18n="' + k + '">' + T(k) + '</b>' + (k === 'notes' ? '<i class="beta-dot">β</i>' : '') + '</span>').join('');
 });
 
 /* ---------- eras: historical maps of Sinchon ---------- */
@@ -3460,9 +3464,16 @@ const ACCOUNT = (function(){
     if (a === 'delyes') { acc = null; confirmDel = false; mode = 'in'; store(); render(); say(T('accGone')); }
   });
   // anything kept or noted while signed in counts as synced now
-  function touch(){ if (acc) { acc.t = Date.now(); store(); } if (cur && cur.id === 'account') render(); }
+  function touch(){ if (acc) { acc.t = Date.now(); store(); } if (cur && cur.id === 'account') render(); badge(); }
+  const person = '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.8 20c.9-3.8 3.7-5.8 7.2-5.8s6.3 2 7.2 5.8"/></svg>';
+  ['atlas', 'seen', 's-atlas', 's-offline'].forEach(id => { const sc = $(id); if (!sc) return; const b = document.createElement('button'); b.className = 'circ glass-l tap acc-btn'; b.dataset.go = 'account'; sc.appendChild(b); });
+  function badge(){
+    const nm0 = acc ? (acc.p === 'google' ? T('accGoogleUser') : acc.p === 'apple' ? T('accAppleUser') : acc.name) : '';
+    document.querySelectorAll('.acc-btn').forEach(b => { b.classList.toggle('in', !!acc); b.innerHTML = acc ? esc((nm0 || '?').trim().charAt(0).toUpperCase()) : person; b.setAttribute('aria-label', T('account')); });
+  }
+  const render0 = render; render = function(){ render0(); badge(); };
   render();
-  return { render, touch, signedIn: () => !!acc };
+  return { render: () => render(), touch, signedIn: () => !!acc };
 })();
 /* ---------- start ---------- */window.PS = { go, back, jump, say, coach, stack: () => stack.map(s => s.id), cur: () => cur && cur.id, version: () => version, speaking: () => speaking };
 applyLang();

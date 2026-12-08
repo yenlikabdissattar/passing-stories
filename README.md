@@ -31,7 +31,7 @@ The images in `archive/img/` are copies of the archive's own preview images (KOG
 - Year buttons on the map: 1942, 1927 and 1861 maps, and the 1420s (King Sejong's Yeonhuigung), with a slider to fade into today's map
 - Atlas: kept stories become stamps (it shows how many you've kept, not a total to finish); turn one over to add a photo and a short note. After keeping, the app suggests the next place nearby.
 - English and Korean (EN / 한 button). Story texts are in English for now; everything around them is in both languages.
-- Account tab (design only): sign in with Google, Apple or email, then see your stamps, reading and notes, sign out or delete the account. Sign-in is simulated: nothing leaves the phone and no password is stored.
+- Account button in the top corner of the Atlas (design only): sign in with Google, Apple or email, then see your stamps, reading and notes, sign out or delete the account. Sign-in is simulated: nothing leaves the phone and no password is stored.
 - A 3-step tutorial; the rest is explained by one-time tips the first time you meet it
 
 ## Credits
