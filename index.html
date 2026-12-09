@@ -2116,7 +2116,7 @@ const arcFor = n => ARCHIVE.filter(a => a.at === n && !a.old);
 let LANG = 'en';
 const I18N = {
   en: { map: 'Map', atlas: 'Atlas', notes: 'Notes', detailed: 'Detailed', simple: 'Simple', terrain: 'Terrain',
-    closest: 'Closest first', near: n => n + ' stories near you', drag: 'Drag up', minWalk: 'min walk', kept: 'Kept',
+    closest: 'Closest first', near: () => 'Stories near you', drag: 'Drag up', minWalk: 'min walk', kept: 'Kept',
     ago: n => n + ' yrs ago', mw: w => w + ' min walk', walk: 'Walk here', read: 'Read story', photos: n => n + ' photos', pOf: (a, b) => a + ' / ' + b, approx: 'Pin position is approximate.',
     walkSay: (n, d, w) => 'Walk to ' + n + ': ' + d + ', about ' + w + ' min.', moreH: 'Read more', moreWiki: 'Articles', moreWikiS: 'Wikipedia', moreVid: 'Videos', moreVidS: 'YouTube', moreArcS: 'Seoul Historical Archive', showWay: 'Show the way', tapTurn: 'Tap to turn over', backStory: 'Back to the story', cats: { All: 'All', Literature: 'Literature', Architecture: 'Architecture', Democracy: 'Democracy', Everyday: 'Everyday' },
     era: 'Era', now: 'Now', backToday: 'Back to today', contours: 'Lines every 10 m',
@@ -2127,7 +2127,7 @@ const I18N = {
     memOnly: 'This browser won\'t keep notes. They will disappear when you close the page.', del: 'Delete', keep: 'Keep', delQ: 'Delete this note?', deleted: 'Note deleted.',
     photoErr: 'That photo couldn\'t be opened. Try a JPG or PNG.', nearPfx: 'Near ', storyEnOnly: 'This story is in English only for now.', otherLang: 'Chinese and Japanese aren\'t in this prototype yet.', langSet: 'Language: English', stampHint: 'Tap a kept stamp to turn it over', yourSide: 'Your side of the stamp', yourSideB: 'Add a photo and a line about your visit.', turnBack: 'Turn back', edit: 'Edit', readStory: 'Read the story', savedStamp: 'Saved on the back of the stamp.', keptOn: 'Kept ', yrsAgo: n => n + ' yrs ago', today: 'Today', sumV: 'Summary', keepNow: '+ Keep', turnOver: n => 'Turn over the ' + n + ' stamp', keptSay: n => n + ' is in your Atlas now.', atlasEmpty: 'No stamps yet. Read a story and tap Keep: its stamp lands here. Closest places:', seenEmpty: 'Stories you open show up here.' },
   ko: { map: '지도', atlas: '아틀라스', notes: '노트', detailed: '상세', simple: '간단', terrain: '지형',
-    closest: '가까운 순', near: n => '주변 이야기 ' + n + '곳', drag: '위로 끌기', minWalk: '분 도보', kept: '보관함',
+    closest: '가까운 순', near: () => '주변 이야기', drag: '위로 끌기', minWalk: '분 도보', kept: '보관함',
     ago: n => n + '년 전', mw: w => w + '분 도보', walk: '여기로 걷기', read: '이야기 읽기', photos: n => '사진 ' + n + '장', pOf: (a, b) => a + ' / ' + b, approx: '핀 위치는 대략적입니다.',
     walkSay: (n, d, w) => n + '까지 ' + d + ', 걸어서 약 ' + w + '분.', moreH: '더 알아보기', moreWiki: '관련 글', moreWikiS: '위키백과', moreVid: '영상', moreVidS: '유튜브', moreArcS: '서울역사아카이브', showWay: '길 보기', tapTurn: '눌러서 뒤집기', backStory: '이야기로 돌아가기', cats: { All: '전체', Literature: '문학', Architecture: '건축', Democracy: '민주화', Everyday: '일상' },
     era: '시대', now: '지금', backToday: '오늘로 돌아가기', contours: '등고선 10 m 간격',
@@ -2194,7 +2194,7 @@ function rowsHTML(cat){
     '<div class="nb-dist">' + fmtD(p.d || 0) + '<small class="wk">' + T('mw', p.w || '–') + '</small>' + (p.kept ? '<small>' + T('kept') + '</small>' : '') + '</div></div>').join('');
 }
 document.querySelectorAll('[data-nb]').forEach(nb => {
-  nb.innerHTML = '<div class="grab"></div><div class="nb-head"><div><div class="t-l">' + PLACES.length + ' stories near you</div></div></div><div class="nb-next"></div>' +
+  nb.innerHTML = '<div class="grab"></div><div class="nb-head"><div><div class="t-l">Stories near you</div></div></div><div class="nb-next"></div>' +
     '<div class="nb-chips">' + CATS.map((c, i) => '<span class="' + (i ? '' : 'on') + '" data-cat="' + c + '">' + c + '</span>').join('') + '</div>' +
     '<div class="nb-list">' + rowsHTML('All') + '</div>';
   if (nb.closest('.mock')) return;
@@ -3223,7 +3223,7 @@ Object.assign(I18N.en, {
   savedPhoto: 'Saved with your photo', savedAtlas: 'Saved to your Atlas', photoAdded: 'Photo added', photoSay: 'Photo added. It will be saved with the story.', photoGone: 'Photo removed.',
   fadeLbl: 'Fade to today\'s map', fadeHint: 'Slide to fade into today\'s map. Old maps aren\'t to scale, so the match is rough.',
   sumSeg: 'Summary · 1 min', detSeg: n => 'Detailed · ' + n + ' min', lookHere: 'Look here', nextNear: 'Next nearby', nearestStory: 'Nearest story', readNow: 'Read',
-  tip_years: 'New: tap a year to see Sinchon on an old map.', tip_list: 'Tap a place to read its story. Drag the list up to see all 21, closest first.',
+  tip_years: 'New: tap a year to see Sinchon on an old map.', tip_list: 'Tap a place to read its story. Drag the list up to see them all, closest first.',
   tip_rail: 'This rail shows the year you\'re reading about. Tap a dot to jump there.', gotIt: 'Got it',
   readLonger: n => 'Longer story · ' + n + ' min', alreadyKept: 'Already in your Atlas.',
   sTopics: 'Topics', sNearest: 'Nearest', sRecent: 'Recently read', sNone: q => 'Nothing matches "' + q + '". Try a year or a topic:'
@@ -3246,7 +3246,7 @@ Object.assign(I18N.ko, {
   savedPhoto: '사진과 함께 저장했어요', savedAtlas: '아틀라스에 저장했어요', photoAdded: '사진 추가됨', photoSay: '사진을 추가했어요. 이야기와 함께 저장돼요.', photoGone: '사진을 뺐어요.',
   fadeLbl: '오늘 지도로 바꾸기', fadeHint: '밀어서 오늘 지도와 겹쳐 보세요. 옛 지도는 축척이 정확하지 않아 대략 맞춘 것이에요.',
   sumSeg: '요약 · 1분', detSeg: n => '자세히 · ' + n + '분', lookHere: '여기를 보세요', nextNear: '다음 가까운 곳', nearestStory: '가장 가까운 이야기', readNow: '읽기',
-  tip_years: '새 기능: 연도를 누르면 옛 지도 속 신촌을 볼 수 있어요.', tip_list: '장소를 누르면 이야기가 바로 열려요. 목록을 위로 끌면 21곳을 가까운 순으로 모두 볼 수 있어요.',
+  tip_years: '새 기능: 연도를 누르면 옛 지도 속 신촌을 볼 수 있어요.', tip_list: '장소를 누르면 이야기가 바로 열려요. 목록을 위로 끌면 가까운 순으로 모두 볼 수 있어요.',
   tip_rail: '오른쪽 막대는 지금 읽는 부분의 연도를 보여 줘요. 점을 누르면 그 부분으로 가요.', gotIt: '알겠어요',
   readLonger: n => '자세한 이야기 · ' + n + '분', alreadyKept: '이미 아틀라스에 있어요.',
   sTopics: '주제', sNearest: '가까운 곳', sRecent: '최근 읽은 이야기', sNone: q => '"' + q + '"에 맞는 곳이 없어요. 연도나 주제로 찾아보세요:'
